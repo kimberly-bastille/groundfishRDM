@@ -290,7 +290,7 @@ actual_2026_commercial_catch_mt<-NA # Update this for 2028 management:
 # I use GARFOs quota monitoring page for Rec, since the FY catch is nearly equal to the CY catch.
 actual_2023_rec_catch_mt<-192 # From GARFO quota monitoring report
 actual_2024_rec_catch_mt<-72
-actual_2025_rec_catch_mt<-72 # Update this for 2027 management:
+actual_2025_rec_catch_mt<- 95
 actual_2026_rec_catch_mt<-NA # Update this for 2028 management:
 
 

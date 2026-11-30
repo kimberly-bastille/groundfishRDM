@@ -234,7 +234,7 @@ actual_2027_commercial_catch_mt<-NA # Update for 2029
 
 actual_2023_rec_catch_mt<-793 # From GARFO quota monitoring report
 actual_2024_rec_catch_mt<-899
-actual_2025_rec_catch_mt<-899 #PLaceholder, needs an Update for 2027
+actual_2025_rec_catch_mt<-512
 actual_2025_rec_catch_mt<-NA #Update for 2028
 
 
