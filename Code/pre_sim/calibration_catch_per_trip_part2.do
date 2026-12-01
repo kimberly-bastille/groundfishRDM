@@ -206,8 +206,10 @@ save `base', replace ;
 /*-----------------------------------------
   Loop draws
 -----------------------------------------*/
+di "calibration_catch_per_trip_part2.do is starting to build the datasets." ;
+di "This takes a while. A status report will print every 10 draws." ;
+
 quietly forvalues i=1/$ndraws {;
-    noisily disp "Draw `i' started" ;
     use `base', clear ;
     keep if draw==`i' ;
 

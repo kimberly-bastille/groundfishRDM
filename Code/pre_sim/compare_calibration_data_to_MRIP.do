@@ -64,6 +64,7 @@
 /******************************************************************************/
 
 di "compare_calibration_data_to_MRIP: aggregating $ndraws draws of catch data; this may take a while ..."
+di "A status report will print every 10 draws."
 
 clear
 tempfile master
@@ -109,7 +110,7 @@ append using `master'
 save `master', replace
 
 	  if mod(`i',10)==0{
-			noisily display "compare_calibration_data_to_MRIP.do   finished with draw `i'"
+			noisily display "compare_calibration_data_to_MRIP.do finished with draw `i'"
 	   }
 
 }
@@ -773,13 +774,15 @@ di "compare_calibration_data_to_MRIP: compressing catch-draw files ..."
 mata: mata clear
 clear
 
+di "Compressing and tidying up. A status report will print every 10 draws."
+
 quietly forvalues i = 1/$ndraws {
 	   use "$calib_catch_draws_cd\calib_catch_draws_`i'.dta", clear 
 	   drop  cod_keep_sim cod_rel_sim hadd_keep_sim hadd_rel_sim  
 	   compress
 	   save  "$calib_catch_draws_cd\calib_catch_draws_`i'.dta", replace
 	  if mod(`i',10)==0{
-			noisily display "compare_calibration_data_to_MRIP.do  has finished compressing calib_catch_draws_`i'"
+			noisily display "compare_calibration_data_to_MRIP.do has finished compressing calib_catch_draws_`i'"
 	   }
 
 	}
