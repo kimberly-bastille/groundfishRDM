@@ -482,6 +482,11 @@ if r(N) == 0 {;
 };
 
 
+/*parse the domain string and drop things like 08_pr_XX-ATLCO that we do not need about */
+split_domain_string, names(month mode area_s common_dom) ;
+keep if area_s=="WGOM" ;
+keep if common_dom=="ATLCO" ;
+
 count if se==. ; 
 if r(N) == 0 {;
     display "No imputation necessary. Skipping se imputation ." ;
@@ -490,11 +495,8 @@ else if r(N) > 0{ ;
     display "Imputing missing standard errors for `r(N)' domains."; 
 	
 keep if se==. ;
+list my_dom_id_string common_dom area_s varname mean se; 
 
-split_domain_string, names(month mode area_s common_dom) ;
-
-keep if area_s=="WGOM" ;
-keep if common_dom=="ATLCO" ;
 
 /*Neighbor months move from months of low activity to months of high acitivity, from both sides of the calendar year*/
 gen neighbor_month=""; 
@@ -590,11 +592,6 @@ drop _merge ;
 display "Imputation done";
  
 };
-
-split_domain_string, names(month mode area_s common_dom) ;
-
-keep if area_s=="WGOM" ;
-keep if common_dom=="ATLCO" ;
 
 /* Stop code if non-zero mean harvest/discards/catch-per-trip are missing
    standard errors */
