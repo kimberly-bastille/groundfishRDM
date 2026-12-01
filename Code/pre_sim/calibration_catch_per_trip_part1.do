@@ -473,26 +473,34 @@ gen missing_se=. ;
 tempfile base_results ;
 save `base_results', replace ;
 
+
+/*parse the domain string and drop things like 08_pr_XX-ATLCO that we do not need about */
+split_domain_string, names(month mode area_s common_dom) ;
 qui count  ; 
 
-display "There are `r(N)' estimates domains";
+display "There are `r(N)' domains in total";
 
 if r(N) == 0 {;
     display "No observations after estimating. This might be trouble." ;
 };
 
+qui count if area_s=="WGOM" & common_dom=="ATLCO" ; 
+display "There are `r(N)' WGOM ATLCO domains";
 
-/*parse the domain string and drop things like 08_pr_XX-ATLCO that we do not need about */
-split_domain_string, names(month mode area_s common_dom) ;
+if r(N) == 0 {;
+    display "No WGOM ATLCO domains. This might be trouble." ;
+};
+
 keep if area_s=="WGOM" ;
 keep if common_dom=="ATLCO" ;
 
+/*Impute if necessary */
 count if se==. ; 
 if r(N) == 0 {;
     display "No imputation necessary. Skipping se imputation ." ;
 };
 else if r(N) > 0{ ;
-    display "Imputing missing standard errors for `r(N)' domains."; 
+    display "Imputing missing standard errors for `r(N)' WGOM ATLCO domains."; 
 	
 keep if se==. ;
 list my_dom_id_string common_dom area_s varname mean se; 
