@@ -166,7 +166,7 @@ quietly forvalues i = 1/$ndraws {
 	   }
 }
 
-display "additional_angler_dems.do has Finished attaching angler demographics to all $ndraws draws."
+display "additional_angler_dems.do has finished attaching angler demographics to all $ndraws draws."
 
 
 			
