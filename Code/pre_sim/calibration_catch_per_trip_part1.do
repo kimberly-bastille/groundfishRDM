@@ -498,7 +498,7 @@ keep if se==. ;
 list my_dom_id_string common_dom area_s varname mean se; 
 
 
-/*Neighbor months move from months of low activity to months of high acitivity, from both sides of the calendar year*/
+/*Neighbor months move from months of low activity to months of high activity, from both sides of the calendar year*/
 gen neighbor_month=""; 
 replace neighbor_month="04" if month=="03"; 
 replace neighbor_month="05" if month=="04"; 
