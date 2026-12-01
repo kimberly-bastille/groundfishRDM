@@ -69,7 +69,7 @@ clear
 tempfile master
 save `master', emptyok
 
-forv i=1/$ndraws{
+quietly forv i=1/$ndraws{
 
 use "$calib_catch_draws_cd\calib_catch_draws_`i'.dta", clear
 
@@ -107,6 +107,11 @@ gen draw=`i'
 
 append using `master'
 save `master', replace
+
+	  if mod(`i',10)==0{
+			noisily display "compare_calibration_data_to_MRIP.do   finished with draw `i'"
+	   }
+
 }
 
 use `master', clear
@@ -768,11 +773,15 @@ di "compare_calibration_data_to_MRIP: compressing catch-draw files ..."
 mata: mata clear
 clear
 
-forvalues i = 1/$ndraws {
-		use "$calib_catch_draws_cd\calib_catch_draws_`i'.dta", clear 
+quietly forvalues i = 1/$ndraws {
+	   use "$calib_catch_draws_cd\calib_catch_draws_`i'.dta", clear 
 	   drop  cod_keep_sim cod_rel_sim hadd_keep_sim hadd_rel_sim  
 	   compress
 	   save  "$calib_catch_draws_cd\calib_catch_draws_`i'.dta", replace
+	  if mod(`i',10)==0{
+			noisily display "compare_calibration_data_to_MRIP.do  has finished compressing calib_catch_draws_`i'"
+	   }
+
 	}
 
 
