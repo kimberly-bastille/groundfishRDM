@@ -373,7 +373,7 @@ gen byte avail_subpop=0
 foreach st of local states {
     foreach m in pr fh {
         local date_macro dates_`st'_`m'
-
+		di "prepare_fishery_choice_data.do working on state `st' and mode `m'."
         foreach d of local `date_macro' {
             foreach s of local species {
 
@@ -404,6 +404,7 @@ foreach st of local states {
             }
         }
     }
+	di "prepare_fishery_choice_data.do finished with state `st'"
 }
 
 postclose `post_avail'
