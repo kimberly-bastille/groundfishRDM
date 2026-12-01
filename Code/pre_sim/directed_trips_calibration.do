@@ -302,7 +302,7 @@ quietly forv d = 1/`num'{
 	global drawz "$drawz "`drawz`d''" " 
 }
 
-noisily display "Finished drawing directed-trips"
+noisily display "directed_trips_calibration.do has finished drawing directed-trips"
 
 clear
 dsconcat $drawz
@@ -450,9 +450,13 @@ quietly forv d = 1/$ndraws{
 	save `drawz2`d'', replace
 	global drawz2 "$drawz2 "`drawz2`d''" " 
 
+	if mod(`d',10)==0{
+			noisily display "directed_trips_calibration.do has finished spreading trips over days of calendar year for draw `d'"
+	}
+	
 }
 
-noisily display "Finished Building one-row-per-calendar-day skeleton for the calibration year"
+noisily display "directed_trips_calibration.do is finished Building one-row-per-calendar-day skeleton for the calibration year"
 
 clear
 dsconcat $drawz2

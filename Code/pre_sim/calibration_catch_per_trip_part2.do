@@ -440,9 +440,11 @@ quietly forvalues i=1/$ndraws {;
 					
 		  
 			save "$calib_catch_draws_cd\calib_catch_draws_`i'.dta", replace;
-    noisily disp "Draw `i' finished" ;
 
-																		
+	  if mod(`i',10)==0{;
+			noisily display "calibration_catch_per_trip_part2.do has finished draw `i'";
+	   };
+																
 									 
   };
 
