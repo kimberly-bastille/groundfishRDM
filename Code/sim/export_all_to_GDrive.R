@@ -8,7 +8,8 @@
 #               "R code wrapper.R"); the corresponding shared-drive folders.
 # Outputs:      Files uploaded to Google Drive; a printed report of missing files.
 # Dependencies: Requires a cached Drive token (.secrets)
-#	Takes 4 arguments: Fishery, ManagementCycle and n_simulations. First two control folders.  
+#	Takes 4 arguments: Fishery, ManagementCycle, n_simulations. First two control folders.
+#                    n_simulations is the number of simulations.
 #                    uncertain is the flag for the uncertainty project
 # Pipeline:     Sourced by "model_wrapper.do"  after calibration.
 ################################################################################
@@ -24,10 +25,6 @@ ManagementCycle<-as.numeric(args[2])
 n_simulations  <- as.numeric(args[3]) # Number of model iterations.
 uncertain <- as.numeric(args[4]) # Uncertainty project flag.
 
-
-if (length(args) != 2) {
-  stop("Error: This script requires exactly two arguments.", call. = FALSE)
-}
 
 # Show them, just in case.
 cat("Number of Simulations :", n_simulations, "\n")
@@ -69,10 +66,6 @@ drive_auth(cache = here(".secrets"), email = TRUE)
 ################################################################################
 ################################################################################
 
-# Fallback in case 'uncertain' isn't defined in the environment
-if (!exists("uncertain")) {
-  uncertain <- 0
-}
 
 # 1. Define the common root folder path
 gdrive_base <- file.path("socialsci", "RecreationalDST", 
