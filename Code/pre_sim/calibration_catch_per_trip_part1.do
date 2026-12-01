@@ -473,7 +473,10 @@ gen missing_se=. ;
 tempfile base_results ;
 save `base_results', replace ;
 
-count  ; 
+qui count  ; 
+
+display "There are `r(N)' estimates domains";
+
 if r(N) == 0 {;
     display "No observations after estimating. This might be trouble." ;
 };
