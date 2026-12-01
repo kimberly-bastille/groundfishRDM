@@ -483,8 +483,8 @@ count if se==. ;
 if r(N) == 0 {;
     display "No imputation necessary. Skipping se imputation ." ;
 };
-else if r(N) >= 0{ ;
-    display "Imputing missing standard errors."; 
+else if r(N) > 0{ ;
+    display "Imputing missing standard errors for `r(N)' domains."; 
 	
 keep if se==. ;
 
