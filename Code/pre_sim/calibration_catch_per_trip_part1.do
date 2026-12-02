@@ -541,7 +541,7 @@ quietly foreach s of local stratz {;
     levelsof my_dom_id_string, local(my_dom_id_string) clean ;
 
     u `basefile', clear ;
-    keep if mode1=="`md'" & inlist(month, "`month1'", "`month2'") & area_s=="`area_s1'" & common_dom=="`common_dom1'" ;
+	gen in_sample if mode1=="`md'" & inlist(month, "`month1'", "`month2'") & area_s=="`area_s1'" & common_dom=="`common_dom1'" ;
     drop my_dom_id_string my_dom_id ;
     gen my_dom_id_string="`my_dom_id_string'" ;
     encode my_dom_id_string, gen(my_dom_id) ;
@@ -551,9 +551,9 @@ quietly foreach s of local stratz {;
     postfile handle2 str15 varname str15 domain float mean se ll95 ul95 using `results', replace ;
 
     /* Run svy mean for the variable by domain */
-    svy: mean `outcome', over(my_dom_id) ;
-
-    /* Grab result matrix and domain labels */
+	svy, subpop(if in_sample): mean `outcome', over(my_dom_id) ;
+    
+	/* Grab result matrix and domain labels */
     matrix M = r(table) ;
     local colnames : colnames M ;
 
