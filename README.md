@@ -2,7 +2,7 @@
 
 Recreational Decision Support Tool (RecDST) for Gulf of Maine Cod and Haddock.
 
-Last updated September 10, 2026
+Last updated December 14, 2026
 
 ## Overview
 
