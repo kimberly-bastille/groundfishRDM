@@ -237,7 +237,7 @@ It works, but nothing in the repository enforces or records that it must run aft
 - `$developer` (Stata) and `developer` (R) are required but defined nowhere in the repo. A user must set this in their stata `profile.do` or R `.Rprofile`
 
 - `MRIP_column_cases.do` is dead code, which should be retired.
--  `MRIP_lists.do` is used  by the `fishery_choice` submodel. It probably should be retired.  
+-  `MRIP_lists.do` is used  by the `fishery_choice` submodel. 
 
 
 ## Documentation Index
