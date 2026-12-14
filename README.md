@@ -117,17 +117,22 @@ uniformly checked via `` if `toggle' ``. Setting one to `0` deletes nothing — 
 skips that step, which is normal when its output already exists on disk. **The committed
 values are not defaults.** They are whatever the last developer ran, and they change from
 commit to commit; check Section D before every run and set each toggle for the run you
-intend. `processMRIP` and `assemblemriplists` are labeled "(dead code)" in the wrapper's
-own comments and are expected to stay `0`.
+intend. 
 
-The `proto` flag, sits just below the toggles. It gates no script: when it is `1` the
-wrapper overwrites `$ndraws` (set to 101 in Section A) with a small number for fast
-prototyping runs. Like the toggles, its committed value reflects the last run, not a
-default; a production run needs `proto = 0`. The wrapper prints a reminder at the end of
-its log when `proto` was on.
+The `final_data_prep` flag sits just below the toggles. It is designed to be a minor annoyance.  
+If you are testing and prototyping code, please keep this set to 0.
+When set to zero, `$ndraws` is set to 5 to enable a fast prototyping. It also will make just 1-2 prompts to 
+verify that your are properly set up.  You can adjust `$ndraws` interactively when `final_data_prep==0.`
 
+When you are doing the final data prep, set this to 1.  When this happens, stata will 
+prompt you to confirm that the globals in the data processing step are properly set. 
+Take your time to confirm that they are, it just takes a few seconds.
 
-Two steps are slow enough to look hung but are not: `pull_MRIP` (the Oracle pull) and `copula_in_R` — the latter carries an explicit "this takes a while and will look like it's hung. it's not" comment. Two steps are commented "run 1x" (`costs_per_trip`, `draw_angler_preferences`), implying they are not meant to be re-run every pass.
+Two steps are slow enough to look hung but are not: `pull_MRIP` (the Oracle pull) 
+and `copula_in_R` — the latter carries an explicit "this takes a while and will 
+look like it's hung. it's not" comment. Two steps are commented "run 1x" 
+(`costs_per_trip`, `draw_angler_preferences`), implying they are not meant to be
+re-run every pass.
 
 `set_regulations.do` requires **manual editing every year** to enter status-quo regulations for the calibration and projection years. It is reached only through `estimate_dtrips`; the wrapper never calls it directly.
 
@@ -144,14 +149,14 @@ This path has **no code-level link** to either wrapper or to `app.R`. It consume
 Scripts with no confirmed caller anywhere in the repo — `RP_data_analysis.do` and `baseline_and_projected_NAL.do`, 
 — are legacy, exploratory, or run manually. 
 
-The two `get_*_assessment_data.R` scripts are how the the pre-computed assessment files that step 1 downloads are generated in
+The two `process_*_assessment_data.R` scripts are how the the pre-computed assessment files that step 1 downloads are generated in
 the first place
 
 ## Data Flow Summary
 
 ```         
 External sources
-  MRIP survey (Oracle)   Stock assessment (WHAM, via Google Drive)   NEFSC trawl survey
+  MRIP survey (Oracle)   Stock assessment (WHAM, via Google Drive)   NEFSC trawl survey (Oracle)
         │                              │                                    │
         └──────────────────────────────┴────────────────────────────────────┘
                                        ▼
@@ -169,7 +174,17 @@ External sources
     Shiny loading
         → calibrated_model_stats, base_outcomes_*, n_choice_occasions_*
                                        ▼
-  STAGE 3 — R projection                    [Run_Model.R → RecDST/model_run.R]
+
+  STAGE 3 — Push data                    [controlled by options in model_wrapper.do]
+    pushed various data from the users local machine to google drive. We have adopted the
+    convention to mount our shared google drive to E.  This makes writing and downloading much
+    faster and moves us out of the tidyverse API, which had caused some occasional difficulties.
+    
+    This stage pushes data to that google drive folder, which is where the data dashboard looks for it.
+    Some files are also then transferred to our cloud based model
+                                       ▼
+
+  STAGE 4 — R projection                    [Run_Model.R → RecDST/model_run.R]
     applies a user's regulation scenario, runs the discrete-choice simulation in
     parallel across draws, aggregates with uncertainty
         → output/<run>.csv   (long format: model, species, mode, draw, metric, value)
@@ -177,6 +192,8 @@ External sources
   SHINY — app.R
     reads output/*.csv and saved_regs/*.csv; writes saved_regs/regs_<name>.csv and
     enqueues a job message. Never runs the model itself.
+  
+    
 ```
 
 Both hand-offs out of Stage 2 are filesystem-only. The Stata → R hand-off (Stage 1 → 2) is the pipeline's one true code-level chain.
@@ -206,7 +223,22 @@ Neither `output/` nor `saved_regs/` is in the repository — both are gitignored
 
 ## Known Issues & Technical Debt
 
-**Pipeline structure** - The Stage 3 projection path (`Run_Model.R` → `model_run.R`) has no code-level tie to the wrappers or to `app.R`. It works, but nothing in the repository enforces or records that it must run after Stage 2 and before the app is refreshed. - `$developer` (Stata) and `developer` (R) are required but defined nowhere in the repo. - `MRIP_column_cases.do` and `MRIP_lists.do` are self-labeled "(dead code)" and default OFF. If `assemblemriplists` is ever flipped on, `$catchlist`/`$triplist`/`$b2list`/ `$sizelist` silently switch from one consolidated file each to many per-wave files. - `R code wrapper.R` line 137 references `predict_rec_catch.R`, which does not exist under that name — a stale, commented-out reference.
+**Pipeline structure** 
+
+- There is code to process assessment data and the push it to google drive. 
+Subsequent code fetches from google drive and puts it in a different place. 
+The downstream code looks to that different place. This was done for a reason, probably
+because one developer has done the assessment runs, and another does the rest of the pipeline.
+This is not a great reason.
+
+- The Stage 3 projection path (`Run_Model.R` → `model_run.R`) has no code-level tie to the wrappers or to `app.R`.
+It works, but nothing in the repository enforces or records that it must run after Stage 2 and before the app is refreshed. 
+
+- `$developer` (Stata) and `developer` (R) are required but defined nowhere in the repo. A user must set this in their stata `profile.do` or R `.Rprofile`
+
+- `MRIP_column_cases.do` and `MRIP_lists.do` are "dead code" and have been removed from the `model_wrapper.do`.  These should be fully retired. 
+
+
 
 ## Documentation Index
 
