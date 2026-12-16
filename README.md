@@ -155,27 +155,34 @@ the first place
 ## Data Flow Summary
 
 ```         
-External sources
+  STAGE 1 - Data Acquisition.  This state collects and tidies up data. 
   MRIP survey (Oracle)   Stock assessment (WHAM, via Google Drive)   NEFSC trawl survey (Oracle)
         │                              │                                    │
         └──────────────────────────────┴────────────────────────────────────┘
                                        ▼
-  STAGE 1 — Stata, Code/pre_sim/            [model_wrapper.do]
+  STAGE 2 — Mix of Stata and R,controlled by     [model_wrapper.do]
     survey-weighted domain estimation of directed trips and catch per trip;
-    trip-cost and angler-preference draws; catch-at-length for calibration and
-    projection years via an age-length key
+    trip-cost and angler-preference draws; 
         → directed trip draws, baseline MRIP catch, baseline catch-at-length
                                        ▼
     copula_modeling_calibration.R  — correlated cod/haddock catch draws per trip
                                        ▼
-  STAGE 2 — R, Code/sim/                    [R code wrapper.R]
+    STAGE 3 — catch at length  calibration and projection [model_wrapper.do]
+    catch-at-length for calibration and
+    projection years via an age-length key
+                                       ▼
+    STAGE 4 —Fishery choice submodel [model_wrapper.do]
+    Estimates and integrates the fishery choice submodel, which enables better predictions of openings and closing
+                                       ▼
+
+  STAGE 5 — R, Code/sim/                    [R code wrapper.R]
     iterative reallocation of harvest and discards until simulated totals match
     MRIP; non-converging draws filtered out; results written as .fst for fast
     Shiny loading
         → calibrated_model_stats, base_outcomes_*, n_choice_occasions_*
                                        ▼
 
-  STAGE 3 — Push data                    [controlled by options in model_wrapper.do]
+  STAGE 6 — Push data                    [controlled by options in model_wrapper.do]
     pushed various data from the users local machine to google drive. We have adopted the
     convention to mount our shared google drive to E.  This makes writing and downloading much
     faster and moves us out of the tidyverse API, which had caused some occasional difficulties.
@@ -184,7 +191,7 @@ External sources
     Some files are also then transferred to our cloud based model
                                        ▼
 
-  STAGE 4 — R projection                    [Run_Model.R → RecDST/model_run.R]
+  STAGE 7 — R projection                    [Run_Model.R → RecDST/model_run.R]
     applies a user's regulation scenario, runs the discrete-choice simulation in
     parallel across draws, aggregates with uncertainty
         → output/<run>.csv   (long format: model, species, mode, draw, metric, value)
@@ -195,10 +202,6 @@ External sources
   
     
 ```
-
-Both hand-offs out of Stage 2 are filesystem-only. The Stata → R hand-off (Stage 1 → 2) is the pipeline's one true code-level chain.
-
-Cross-script state is carried almost entirely by Stata **global macros** set in the wrapper and read by every script that runs afterwards in the same session — paths (`$misc_data_cd`, `$figure_cd`, `$gfdatadir`, `$calib_catch_draws_cd`), settings (`$ndraws`, `$seed 03211990`), and in some cases whole filter expressions (`$calibration_year` expands to a complete `if` condition). A script that expects a global the wrapper did not set will silently do the wrong thing rather than error. The R side follows the same pattern with global-environment objects set at the top of `R code wrapper.R` (`code_cd`, the `final_process_*_cd` paths, `n_simulations`, `n_draws`) and consumed implicitly by everything it sources.
 
 ## Running the Shiny Application
 
