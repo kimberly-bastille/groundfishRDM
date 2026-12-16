@@ -26,12 +26,11 @@ if missing("`Fishery'") | missing("`ManagementCycle'")  {
 
 
 local google_folder "D:/Shared drives/NMFS NEC READ SSB/socialsci/RecreationalDST/`ManagementCycle'_management_cycle_data/`Fishery'RDM/miscellaneous"
-local dta_stubs  "trip_data.dta daily_rec_regulations_2010_2025.dta trip_cost_species_codes.dta availability_state.dta trip_cost_model.ster"
-local ster_stubs "trip_cost_model"
+local files_to_get  "trip_data.dta daily_rec_regulations_2010_2025.dta trip_cost_species_codes.dta availability_state.dta trip_cost_model.ster"
 
 display "Copying fishery choice data from Google Drive to misc_data_cd..."
 
-foreach s of local dta_stubs {
+foreach s of local files_to_get {
     clear
 	copy "`google_folder'/`s'" `"$misc_data_cd/`s'"' , replace /*copy files from google drive to misc_data_cd*/
 	di as text "Successfully copied `s' "
