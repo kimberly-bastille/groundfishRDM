@@ -7,9 +7,8 @@
 #               each directed-trip day's bag and minimum-size limits by season/mode, runs the
 #               projection (optionally in parallel), writes the raw output.
 # Inputs:       Data/miscellaneous/directed_trip_draws.fst (directed trips),
-#               Data/miscellanous/baseline_choice_probabilities_long.dta (fishery choice submodel outputs),
-#               Data/miscellaneous/calibrated_model_stats.fst (baseline stats),
 #               saved_regs/regs_<policy_name>.csv (scenario regulation inputs),
+#               Data/miscellaneous/baseline_choice_probabilities_long.dta (fishery choice submodel outputs),
 #               Code/sim/predict_rec_catch_functions.R (sourced functions).
 # Outputs:      directed_trips_before.csv, directed_trips_after.csv,
 #               output/output_<policy_name>_<timestamp>.csv.
