@@ -100,8 +100,11 @@ global seed 03211990
 =0 for prototyping
 */
 local final_data_prep= 1
-/* Set this to 1 if you need to adjust the mrip window because the wave 5 data hasn't been released yet.*/
-local adjust_mrip_window=1
+/* mrip default window 
+=1 for to use the default mrip window (through wave 5 for groundfish)
+=0 to override 
+ignored if final_data_prep=1*/
+local mrip_default_window=1
 
 
 
@@ -202,8 +205,8 @@ global trawl_survey_start_year 2023
 /* Section C2: If it is not a final data prep, this section can be used to rebuild the calibration_year global
 and the mrip globals to get a different mrip window */
 
-if (`adjust_mrip_window'==1 & `final_data_prep'==0) {
-	global calibration_year "(year==`=$ManagementCycle-3' & inlist(wave, 1, 2, 3, 4, 5)) | (year==`=$ManagementCycle-4' & inlist(wave, 6))"  // last six waves of data  updated
+if (`mrip_default_window'==0 & `final_data_prep'==0) {
+	global calibration_year "(year==`=$ManagementCycle-2' & inlist(wave, 1, 2, 3, 4, 5)) | (year==`=$ManagementCycle-3' & inlist(wave, 6))"  // last six waves of data  updated
 
 	global calibration_date_start mdy(11,1,`=$ManagementCycle-3')
 	global calibration_date_end mdy(10,31,`=$ManagementCycle-2')
