@@ -33,6 +33,7 @@ todaysdate<-Sys.Date()
 drv<-dbDriver("Oracle")
 con_name<-eval(nefscdb_con)
 
+# Pick Cod and haddock data from Bottomtrawl survey (10) and Mass Inshore DMF (11)
 
 querystring<-glue("select cruise6, stratum, svspp,length, age, count(nvl(age,0)) as count from SVDBS.FSCS_SVBIO
         where cruise6 in
@@ -40,7 +41,7 @@ querystring<-glue("select cruise6, stratum, svspp,length, age, count(nvl(age,0))
                 where purpose_code in(10,11) and status_code=10
                 and season in ( 'SPRING', 'FALL'))
           and svspp in(73,74)
-          and cruise6>=201201
+          and cruise6>=202001
           and age is not null
           group by svspp, cruise6, stratum, length, age")
 
@@ -62,10 +63,10 @@ NEFSC_trawl_haddock<-NEFSC_trawl %>%
 
 # NEFSC_trawl_haddock<-dbGetQuery(con_name, querystring)
 
-
+# Pick Bottomtrawl survey (10) and Mass Inshore DMF (11)
 cruises<-glue("select cruise6, season, year from svdbs.svdbs_cruises
-              where year>=2007 and
-              purpose_code=10 and
+              where year>=2020 and
+              purpose_code in (10,11) and
               status_code=10 and
               season in ('SPRING', 'FALL')
               order by cruise6")
