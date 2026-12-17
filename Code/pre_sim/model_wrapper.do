@@ -332,7 +332,8 @@ if `uncertain_loc' {
 */
 if (`final_data_prep'==0){
  	global ndraws 5
-	display as input "Prototyping enabled. ndraws set to $ndraws. Overwrite or press <Enter> to continue: " _request(ndraws)
+	display as input "Prototyping enabled. ndraws set to $ndraws. Overwrite or press <Enter> to continue: " _request(_user_ndraws)
+	if (strtrim("`user_ndraws'") != "") global ndraws `user_ndraws' /* retain default if blank */
 }
 
 if (`final_data_prep')==1{
@@ -354,19 +355,19 @@ confirm_prompt "Please verify that baseline and projection year NAA are properly
 confirm_prompt "Please verify that Calibration start and end dates, projection start and end dates are properly set." `final_data_prep'
 
 /* Trawl Survey:*/
-confirm_prompt "Please verify that the Trawl Survey Start year are properly set." `final_data_prep'
+confirm_prompt "Please verify that the Trawl Survey Start year is properly set." `final_data_prep'
 
 /* add a last check that the mangement year and mrip year and calibration years are aligned */
 /* Use Unicode regex to find year== followed by 4 digits */
 if ustrregexm("$calibration_year'", "year==([0-9]{4})") {
     local extracted_year = ustrregexs(1)
 }
-di as text "First year extracted from calibration_year global is `extracted_year'.  We expected to it to be `=$ManagementCycle-1'!!
+di as text "First year extracted from calibration_year global is `extracted_year'.  We expect to it to be `=$ManagementCycle-1'.
 
 if ("`extracted_year'"!="`=$ManagementCycle-1'") {
 	confirm_prompt "WARNING: calibration_year global is inconsistent with the ManagementCycle global. Something might be wrong." 1
 }
-else if("`extracted_year'"!="`=$ManagementCycle-1'"){
+else if("`extracted_year'"=="`=$ManagementCycle-1'"){
 	di as text "Calibration_year global consistent with ManagementCycle global"
 }
 
