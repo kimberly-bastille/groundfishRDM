@@ -70,11 +70,15 @@ NEFSC_cruise_list<-NEFSC_cruises %>%
 querystring<-glue("select cruise6, stratum, svspp,length, age, count(nvl(age,0)) as count from SVDBS.FSCS_SVBIO
         where cruise6 in
             (select distinct cruise6 from svdbs.svdbs_cruises
-                where purpose_code in(10,11) and status_code=10
-                and season in ( 'SPRING', 'FALL'))
-          and svspp in(73,74)
-          and cruise6>=202001
-          and age is not null
+                where purpose_code in(10,11) and
+                status_code=10 and
+                season in ( 'SPRING', 'FALL')) and
+           svspp in(73,74) and
+           cruise6>=202001 and
+		       ((stratum between 01240 and 01280) or
+		            (stratum between 01340 and 01400) or
+	          	  (stratum in(3590, 3600, 3640, 3650, 3660, 3750)) ) and
+          age is not null
           group by svspp, cruise6, stratum, length, age")
 
 
