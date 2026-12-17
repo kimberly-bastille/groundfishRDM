@@ -103,7 +103,7 @@ NEFSC_trawl_haddock<-NEFSC_trawl %>%
 
 dbDisconnect(con_name)
 
-write_csv(NEFSC_trawl_cod, file=file.path(output_folder, "NEFSC_trawl_cod"))
-write_csv(NEFSC_trawl_haddock, file=file.path(output_folder, "NEFSC_trawl_haddock"))
-write_csv(NEFSC_cruises, file=file.path(output_folder, "NEFSC_cruises"))
+write_csv(NEFSC_trawl_cod, file=file.path(output_folder, "NEFSC_trawl_cod.csv"))
+write_csv(NEFSC_trawl_haddock, file=file.path(output_folder, "NEFSC_trawl_haddock.csv"))
+write_csv(NEFSC_cruises, file=file.path(output_folder, "NEFSC_cruises.csv"))
 
