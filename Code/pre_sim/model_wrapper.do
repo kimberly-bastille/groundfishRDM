@@ -92,7 +92,7 @@ timer clear 1        // Resets timer #1
 timer on 1           // Starts timing
 
 * set a global seed
-global seed 03211990
+global seed 8675309
 
 
 /* is this the final data prep?
@@ -232,53 +232,53 @@ if (`mrip_default_window'==0 & `final_data_prep'==0) {
 /******************************************************************************/
 
 // Control which modules to run (set to 0 to skip)
-loc process_commercial_landings = 0      	    // Get commercial landings from Oracle
-loc process_cod_assess = 0                		// Process Cod Assessment data
-loc process_haddock_assess = 0           // Process Haddock Assessment data
+loc process_commercial_landings = 1      	    // Get commercial landings from Oracle
+loc process_cod_assess =          1          	// Process Cod Assessment data
+loc process_haddock_assess =      1             // Process Haddock Assessment data
 
-loc get_assessment_from_gdrive = 0				// Pull Assessment OUTPUTs
-loc get_mrip_oracle = 0	 		 			      // Pull MRIP data.
-loc get_fes_from_gdrive=0						// get the fes data from google drive
-loc get_mrip_site_list = 0		 					  // Pull MRIP site list.
+loc get_assessment_from_gdrive =  1				// Pull Assessment OUTPUTs
+loc get_mrip_oracle =             1  		    // Pull MRIP data.
+loc get_fes_from_gdrive=          1				// get the fes data from google drive
+loc get_mrip_site_list =          1     		// Pull MRIP site list.
 
-loc get_svdbs_data = 0		 					  // Pull MRIP site list.
+loc get_svdbs_data = 			  1 			// Pull Survey data.
 
-loc directed_trips_calibration = 0				// Estimate Directed Trips
-loc survey_trip_costs = 0  						    // Create Distributions of costs per trip (run 1x)
-loc estimate_angler_preferences = 0				// Create draw of angler preference parameters (run 1x)
-loc calib_catch_per_trip_part1 = 0				// Part 1 of catch per trip
-loc copula_modeling_calibration = 0				// Copula model in R
-loc calib_catch_per_trip_part2 = 0				// Part 2 of catch per trip
-loc compare_calib_data_to_MRIP = 0				// compare calibration output to MRIP
-loc additional_angler_dems	=0					  // add additional angler demographics
-loc catch_at_length_calibration=0			   	// Generate baseline-year catch-at-length
-loc catch_at_length_project=0					    // Generate projection-year catch-at-length
+loc directed_trips_calibration =  1				// Estimate Directed Trips
+loc survey_trip_costs = 		  1 		    // Create Distributions of costs per trip (run 1x)
+loc estimate_angler_preferences = 1				// Create draw of angler preference parameters (run 1x)
+loc calib_catch_per_trip_part1 =  1				// Part 1 of catch per trip
+loc copula_modeling_calibration = 1				// Copula model in R
+loc calib_catch_per_trip_part2 =  1				// Part 2 of catch per trip
+loc compare_calib_data_to_MRIP =  1				// compare calibration output to MRIP
+loc additional_angler_dems	=     1	     		// add additional angler demographics
+loc catch_at_length_calibration=  1			   	// Generate baseline-year catch-at-length
+loc catch_at_length_project=      1			    // Generate projection-year catch-at-length
 
 
-loc get_fishery_choice_from_gdrive = 0				// Get files required for fishery choice model from gdrive (Lou=0 always)
-loc estimate_fishery_choice_model=0					// Estimate fishery choice model
-loc prepare_fishery_choice_data=0					// Generate data and parameters from fishery choice model
+loc get_fishery_choice_from_gdrive = 1			// Get files required for fishery choice model from gdrive (Lou=0 always)
+loc estimate_fishery_choice_model=   1			// Estimate fishery choice model
+loc prepare_fishery_choice_data=     1			// Generate data and parameters from fishery choice model
 
-loc Rcodewrapper=0							        // Run calibration routine in R
+loc Rcodewrapper=                    1			// Run calibration routine in R
 
 
 /********************* Push to google drive toggles*************************************/
 /********************* (versions on main should be set to 0)****************************/
 loc export_assess_to_gdrive = 1          // Export assessment to google drive
-local assess_upload = "both"			    	 // arguments for uploading. Can be "cod", "haddock", or "both"
+local assess_upload = "both"	    	 // arguments for uploading. Can be "cod", "haddock", or "both"
 loc export_all_to_GDrive = 0             // Export calibration and all data to Google
 
 
 /********************* Dashboard Toggles  *************************************/
 /********************* (versions on main should be set to 0)****************************/
 
-loc rdb_processing_catch_per_trip= 0  	  // prep data for dashboard
-loc rdb_catch_at_length= 0	              // Prep catch at length data for dashboard
-loc rdb_directed_trips =0 	        	  // Prep directed trips data for dashboard
+loc rdb_processing_catch_per_trip= 1  	  // prep data for dashboard
+loc rdb_catch_at_length			 = 1      // Prep catch at length data for dashboard
+loc rdb_directed_trips 			 = 1   	  // Prep directed trips data for dashboard
 
-loc rdb_catch_at_len_to_drive =0 	      // Push catch at length data to google drive in R
-loc rdb_catch_per_trip_to_drive =0 	  	  // Push to google drive in R
-loc rdb_dtrips_to_drive =0 	      		  // Push directed trips data to google drive in R
+loc rdb_catch_at_len_to_drive 	 = 1 	      // Push catch at length data to google drive in R
+loc rdb_catch_per_trip_to_drive  = 1 	  	  // Push to google drive in R
+loc rdb_dtrips_to_drive 		 = 1 	      		  // Push directed trips data to google drive in R
 
 
 /********************* Uncertainty Project Toggles *************************************/
