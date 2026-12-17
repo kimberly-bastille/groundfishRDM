@@ -197,7 +197,9 @@ global hadd_NAA_proj_year 2027
 	 but do not want to use historical data too far in the past.
 used by catch_at_length_projection.do*/
 
-global trawl_survey_start_year 2023
+
+/* MY to rewerite this based on SEASON and YEAR  probably something like the calibration_year global*/
+global number_of_trawl_surveys 6
 
 
 
