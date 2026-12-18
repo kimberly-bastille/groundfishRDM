@@ -162,7 +162,7 @@ program define prep_mrip_trip_catch ;
     /* Ensure only relevant states and year */
     keep if inlist(st, 23, 33, 25) ;
     keep if $calibration_year ;
-
+	tab state year ;
     gen st2 = string(st,"%02.0f") ;
 
     gen mode1="sh" if inlist(mode_fx, "1", "2", "3") ;
@@ -285,8 +285,12 @@ program define prep_mrip_trip_catch ;
     preserve ;
     keep my_dom_id my_dom_id_string ;
     duplicates drop ;
+	qui count;
+	di "r(N) observations in domainsfile";
     save "`domainsfile'", replace ;
     restore ;
+	qui count;
+	di "r(N) observations in basefile";
 
     save "`basefile'", replace ;
 end ;
@@ -469,21 +473,40 @@ gen missing_se=. ;
 tempfile base_results ;
 save `base_results', replace ;
 
-count if se==. ; 
-if r(N) == 0 {;
-    display "No imputation necessary. Skipping se imputation ." ;
-};
-else if r(N) >= 0{ ;
-    display "Imputing missing standard errors."; 
-	
-keep if se==. ;
 
+/*parse the domain string and drop things like 08_pr_XX-ATLCO that we do not need about */
 split_domain_string, names(month mode area_s common_dom) ;
+qui count  ; 
+
+display "There are `r(N)' domains in total";
+
+if r(N) == 0 {;
+    display "No observations after estimating. This might be trouble." ;
+};
+
+qui count if area_s=="WGOM" & common_dom=="ATLCO" ; 
+display "There are `r(N)' WGOM ATLCO domains";
+
+if r(N) == 0 {;
+    display "No WGOM ATLCO domains. This might be trouble." ;
+};
 
 keep if area_s=="WGOM" ;
 keep if common_dom=="ATLCO" ;
 
-/*Neighbor months move from months of low activity to months of high acitivity, from both sides of the calendar year*/
+/*Impute if necessary */
+count if se==. ; 
+if r(N) == 0 {;
+    display "No imputation necessary. Skipping se imputation ." ;
+};
+else if r(N) > 0{ ;
+    display "Imputing missing standard errors for `r(N)' WGOM ATLCO domains."; 
+	
+keep if se==. ;
+list my_dom_id_string common_dom area_s varname mean se; 
+
+
+/*Neighbor months move from months of low activity to months of high activity, from both sides of the calendar year*/
 gen neighbor_month=""; 
 replace neighbor_month="04" if month=="03"; 
 replace neighbor_month="05" if month=="04"; 
@@ -505,7 +528,7 @@ save `missing_se', replace ;
    refactor: one svy: mean per missing-SE stratum, posting the
    stratum's domain string rather than the r(table) column name. */
 global impute ;
-foreach s of local stratz {;
+quietly foreach s of local stratz {;
     u `missing_se', clear ;
     keep if strata_id==`s' ;
 
@@ -518,7 +541,7 @@ foreach s of local stratz {;
     levelsof my_dom_id_string, local(my_dom_id_string) clean ;
 
     u `basefile', clear ;
-    keep if mode1=="`md'" & inlist(month, "`month1'", "`month2'") & area_s=="`area_s1'" & common_dom=="`common_dom1'" ;
+	gen in_sample if mode1=="`md'" & inlist(month, "`month1'", "`month2'") & area_s=="`area_s1'" & common_dom=="`common_dom1'" ;
     drop my_dom_id_string my_dom_id ;
     gen my_dom_id_string="`my_dom_id_string'" ;
     encode my_dom_id_string, gen(my_dom_id) ;
@@ -528,9 +551,9 @@ foreach s of local stratz {;
     postfile handle2 str15 varname str15 domain float mean se ll95 ul95 using `results', replace ;
 
     /* Run svy mean for the variable by domain */
-    svy: mean `outcome', over(my_dom_id) ;
-
-    /* Grab result matrix and domain labels */
+	svy, subpop(if in_sample): mean `outcome', over(my_dom_id) ;
+    
+	/* Grab result matrix and domain labels */
     matrix M = r(table) ;
     local colnames : colnames M ;
 
@@ -556,14 +579,17 @@ foreach s of local stratz {;
     tempfile impute`s' ;
     save `impute`s'', replace ;
     global impute "$impute "`impute`s''" " ;
+	noisily display "finished imputing `s'" ;
 };
 
 dsconcat $impute ;
 
 merge 1:1  varname my_dom_id_string using `missing_se' ;
+tab _merge;
 keep if _merge==3 ;
 drop _merge ;
 merge 1:1 varname my_dom_id_string using `base_results' ;
+tab _merge;
 
 replace se=mean*pse_impute if se==. & _merge==3 ;
 drop month mode area_s common ;
@@ -574,11 +600,6 @@ drop _merge ;
 display "Imputation done";
  
 };
-
-split_domain_string, names(month mode area_s common_dom) ;
-
-keep if area_s=="WGOM" ;
-keep if common_dom=="ATLCO" ;
 
 /* Stop code if non-zero mean harvest/discards/catch-per-trip are missing
    standard errors */

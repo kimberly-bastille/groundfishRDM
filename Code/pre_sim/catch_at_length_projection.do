@@ -101,8 +101,7 @@ do "$input_code_cd/catch_at_length_programs.do"
    saveas    : caller-created tempfile path that receives the ALK
                (age length count smoothed prop_smoothed prop_raw)
    countvar  : if given and not "count", that column of the CSV is renamed
-               to count first. The cod file calls it countage; the haddock
-               file already calls it count (F-B8).
+               to count first. 
 ******************************************************************************/
 capture program drop build_alk ;
 program define build_alk ;
@@ -120,9 +119,9 @@ program define build_alk ;
     if "`countvar'" != "" & "`countvar'" != "count" {;
         rename `countvar' count ;
     };
-    merge m:1 cruise6 using `cruises' ;
+    merge m:1 cruise6 using `cruises', keep(3) ;
     collapse (sum) count, by(year season svspp age length) ;
-    keep if year>=$trawl_survey_start_year ;
+    
     collapse (sum) count, by(year age length) ;
 
     su year ;
@@ -281,7 +280,7 @@ tempfile al_cod al_hadd ;
    ages are pooled into a 6+ plus-group. The cod trawl file names its count
    column countage. */
 build_alk , trawlfile("$misc_data_cd/NEFSC_trawl_cod.csv") plusage(6)
-            saveas("`al_cod'") countvar(countage) ;
+            saveas("`al_cod'");
 
 /* Haddock ALK - ages 1 through 9, with a 9+ plus-group */
 build_alk , trawlfile("$misc_data_cd/NEFSC_trawl_hadd.csv") plusage(9)
@@ -427,8 +426,9 @@ di "catch_at_length_projection: converting projected NAA to numbers-at-length ..
 
 /* cod */
 use "$misc_data_cd/WGOM_Cod_projected_NAA.dta", clear ;
+list data_version in 1 ;
 keep if year==$cod_NAA_proj_year ;
-
+assert _N>0; /*very basic check that we have data */
 split metric, parse(" ") ;
 rename metric5 age ;
 keep age value year replicate ;
@@ -462,8 +462,10 @@ save `proj_naa_cod', replace ;
 
 /* haddock */
 use "$misc_data_cd/GOM_Haddock_projected_NAA.dta", clear ;
-
+list data_version in 1;
 keep if year==$hadd_NAA_proj_year ;
+assert _N>0; /*very basic check that we have data */
+
 split metric, parse(" ") ;
 rename metric5 age ;
 keep age value replicate ;
@@ -505,7 +507,8 @@ merge 1:1 species season length draw using `selectivity' ;
 sort species season draw length ;
 
 gen catch_proj= frac_caught_smooth*proj_nal_smooth ;
-mvencode catch*, mv(0) ;
+mvencode catch_proj, mv(0) override ; 
+
 
 keep length species season draw  catch catch_proj cod_replicate hadd_replicate proj_* base* ;
 tostring draw, gen(draw2) ;
