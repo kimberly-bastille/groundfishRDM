@@ -43,7 +43,7 @@ program define print_settings
 
     di as text "======================================================================================================"
 
-	di as text "Trawl Survey Start year: $trawl_survey_start_year."
+	di as text "Trawl Survey: Most recent $number_of_trawl_surveys for both Bottomtrawl and Inshore MA DMF"
     di as text "======================================================================================================"
     di as text "======================================================================================================"
 
