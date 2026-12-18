@@ -161,10 +161,14 @@ mrip_pull <- map(mrip_pull, ~rename_with(.x, tolower)
                  )
 
 #force certain things to character
-mrip_pull <- map(mrip_pull, ~ mutate(
-  .x, across(c(strat_id, psu_id, id_code,zip), as.character))
+mrip_pull <- map(
+  mrip_pull,
+  ~ mutate(
+    .x,
+    across(c(strat_id, psu_id, id_code), as.character),
+    across(any_of("zip"), ~ stringr::str_pad(as.character(.x), 5, pad = "0"))
   )
-
+)
 
 # write all the elements of x to a dta file
 walk2(mrip_pull, names(mrip_pull), ~ write_dta(
