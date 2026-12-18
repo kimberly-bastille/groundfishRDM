@@ -491,7 +491,7 @@ else {
 
 if `get_svdbs_data' {
   	di "Pulling SVDBS data from  oracle"
-	rscript using "$input_code_cd\get_svdbs_data.R"
+	rscript using "$input_code_cd\get_svdbs_data.R", args($number_of_trawl_surveys)
 	local executed_scripts `executed_scripts' get_svdbs_data.R
 }
 else {
