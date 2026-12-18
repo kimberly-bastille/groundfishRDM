@@ -14,6 +14,10 @@
 #               `rscript using ... args(mrip_calibration_year first_yr last)`, and followed immediately by
 #               tidyup_mrip_data_fromR.do. Also runnable standalone:
 #               Rscript get_mrip_oracle.R cal_2018 2023 2025.
+#
+#NOTE:          The size_b2 is drawn exclusively from headboats, therefore size_b2
+#                 is not affected by the 2026 recalibration. Back calibrated (_CAL2018)
+#                 is identical to _CAL2026 data FOR THIS TABLE.
 ################################################################################
 
 
@@ -37,6 +41,7 @@ cat("Last Year:", last_yr, "\n")
 # Load libraries
 # install the main branch
 #remotes::install_github("NEFSC/READ-PDB-mriptacklebox")
+#
 
 library("here")
 library("mriptacklebox")
@@ -70,11 +75,57 @@ wavelist<-1:6
 message("Pulling MRIP microdata from Oracle (this can take a while) ...")
 mrip_pull <- mrip_microdata(
   years = yearlist, waves = wavelist,
-  typ = c('trip', 'catch', 'size', 'size_b2'),
+  typ = c('trip', 'catch', 'size'),
   format = c('nefsc_db'),
   nefsc_db_con=con_name,
   calibration_year=mrip_calibration_year
 )
+
+# patch in size_b2 from the 2026
+cal2026 <- mrip_microdata(
+    years = yearlist, waves = wavelist,
+    typ = c('size', 'size_b2'),
+    format = c('nefsc_db'),
+    nefsc_db_con=con_name,
+    calibration_year=2026
+  )
+
+size_b2<-cal2026$size_b2
+size<-cal2026$size
+
+  # check that columns match
+    setdiff(names(size), names(mrip_pull$size))
+    setdiff(names(mrip_pull$size), names(size))
+
+
+  # check the b2 columns match
+   setdiff(names(size_b2), names(mrip_pull$size))
+   setdiff(names(mrip_pull$size), names(size_b2))
+  #  there are some column names in the _CAL2018 version of size that are not in the
+  #  cal2026 version of size or size_b2
+  #  just two differences, and only 1 that matters
+  # mpw<-mrip_pull$size %>%
+  #   select(-c(WGT, WGT_IMP, VAR_ID, ARX_METHOD, ALT_FLAG, IMP_REC, ZIP))
+  #
+  # type_compare <- tibble(
+  #      column = names(mpw),
+  #      size = map_chr(mpw, ~ class(.x)[1]),
+  #      patch = map_chr(size_b2[names(mpw)], ~ class(.x)[1])
+  #   ) %>%
+  #    mutate(mismatch = size != patch)
+  #
+  # type_compare %>% filter(mismatch)
+
+#    MONTH column in mrip_pull$size  is a zero-filled character
+   table(nchar(mrip_pull$size$MONTH), useNA = "ifany")
+
+  size_b2<-size_b2 %>%
+    mutate(MONTH = stringr::str_pad(MONTH, width = 2, pad = "0"))
+
+  mrip_pull$size_b2<-size_b2
+
+
+
 dbDisconnect(con_name)
 
 
