@@ -23,11 +23,8 @@ display "Tidying MRIP catch/trip/size files (type enforcement + year-wave filter
 foreach l in $catchlist $triplist $b2list $sizelist {
 
 	use `l', clear
-	/* enforce certain variables as strings */
-	foreach var of varlist strat_id psu_id id_code zip{
-		cap tostring `var', replace
-	}
-	/* enforce other variables as numeric */
+
+  /* enforce year, wave and state*/
 	foreach var of varlist year wave st{
 		destring `var', replace
 	}
