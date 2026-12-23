@@ -56,10 +56,10 @@ library(TMB)
 library(haven)
 library(glue)
 library(here)
-cod_wham_lib <- file.path(Sys.getenv("R_LIBS_USER"), "cod_wham_install")
+
+#load the cod specific version of WHAM.
+cod_wham_lib <- file.path(.libPaths()[[1]], "cod_wham_install")
 library(wham,lib.loc = cod_wham_lib)
-
-
 
 # Define arguments
 args <- commandArgs(trailingOnly = TRUE)
@@ -70,7 +70,6 @@ if (length(args) != 2) {
 #read in arguments. force to numeric
 management_cycle  <- as.numeric(args[1])
 YearProj  <- as.numeric(args[2])
-
 
 ###########Begin Housekeeping##################################################
 #Set paths, input names, and savefile names.

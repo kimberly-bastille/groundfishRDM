@@ -27,7 +27,7 @@ local files : dir "`google_folder'" files "`filestubs'*.dta" /* find matching fi
 foreach myfile of local files{
     local fullpath `"`google_folder'/`myfile'"' // build full path
     di as text "Copying: `fullpath'" 
-	copy "`fullpath'" `"$misc_data_cd/`myfile'.dta"' , replace /*copy files from google drive to misc_data_cd*/ 
+	copy "`fullpath'" `"$misc_data_cd/`myfile'"' , replace /*copy files from google drive to misc_data_cd*/ 
 	local ++filecount 
 }
 

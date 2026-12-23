@@ -283,7 +283,7 @@ build_alk , trawlfile("$misc_data_cd/NEFSC_trawl_cod.csv") plusage(6)
             saveas("`al_cod'");
 
 /* Haddock ALK - ages 1 through 9, with a 9+ plus-group */
-build_alk , trawlfile("$misc_data_cd/NEFSC_trawl_hadd.csv") plusage(9)
+build_alk , trawlfile("$misc_data_cd/NEFSC_trawl_haddock.csv") plusage(9)
             saveas("`al_hadd'") ;
 
 /* Optional diagnostics, kept from the original (one copy per species there).

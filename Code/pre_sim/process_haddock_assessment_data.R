@@ -48,8 +48,9 @@ library(TMB)
 library(haven)
 library(glue)
 library(here)
+
 #load the haddock specific version of WHAM.
-haddock_wham_lib <- file.path(Sys.getenv("R_LIBS_USER"), "haddock_wham_install")
+haddock_wham_lib <- file.path(.libPaths()[[1]], "haddock_wham_install")
 library(wham,lib.loc = haddock_wham_lib)
 
 # Define arguments

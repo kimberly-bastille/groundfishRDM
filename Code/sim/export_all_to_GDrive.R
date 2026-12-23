@@ -25,6 +25,11 @@ ManagementCycle<-as.numeric(args[2])
 n_simulations  <- as.numeric(args[3]) # Number of model iterations.
 uncertain <- as.numeric(args[4]) # Uncertainty project flag.
 
+# Fishery<-"groundfish"
+# ManagementCycle<-2027
+# n_simulations  <- 101 # Number of model iterations.
+# uncertain <- 0 # Uncertainty project flag.
+
 
 # Show them, just in case.
 cat("Number of Simulations :", n_simulations, "\n")
@@ -68,7 +73,7 @@ drive_auth(cache = here(".secrets"), email = TRUE)
 
 
 # 1. Define the common root folder path
-gdrive_base <- file.path("socialsci", "RecreationalDST", 
+gdrive_base <- file.path("socialsci", "RecreationalDST",
                          glue("{ManagementCycle}_management_cycle_data"),
                          glue("{Fishery}RDM")
                         )
