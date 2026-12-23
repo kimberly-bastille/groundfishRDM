@@ -10,12 +10,10 @@
 #				glue("GOM_Haddock_historical_NAA_{data_version}")
 #				takes "cod", "haddock", "both" as args.
 # Outputs:      Same files, but on the shared google drive. These files ARE versioned
-# Dependencies: Google Drive access with cached credentials in .secrets.
+# Dependencies: Google Drive mounted at E
 # Pipeline:     Assessment-data prep, run once per management cycle. Upstream of
 #               the Stata pipeline: its NAA outputs feed the catch-at-length
 #               steps (see catch_at_length_projection.do).
-# Notes:        Hard-coded path (2027_management_cycle_data) that will need to be updated at the
-#				next management cycle.
 ################################################################################
 ################################################################################
 #Load libraries
@@ -92,19 +90,23 @@ groundfish_processed_path<-file.path(shared_drive_root, "socialsci","Recreationa
 if (stocks %in% c("cod","both")) {
 
   file.copy(from=file.path(assessment_output_folder,glue("{CodHistoricalNAASaveFile}.Rds")),
-            to=file.path(groundfish_processed_path, glue("{CodHistoricalNAASaveFile}.Rds"))
+            to=file.path(groundfish_processed_path, glue("{CodHistoricalNAASaveFile}.Rds")),
+            overwrite=TRUE
             )
 
   file.copy(from=file.path(assessment_output_folder,glue("{CodHistoricalNAASaveFile}.dta")),
-            to=file.path(groundfish_processed_path, glue("{CodHistoricalNAASaveFile}.dta"))
-  )
+            to=file.path(groundfish_processed_path, glue("{CodHistoricalNAASaveFile}.dta")),
+            overwrite=TRUE
+            )
   file.copy(from=file.path(assessment_output_folder,glue("{CodProjectedNAASaveFile}.Rds")),
-            to=file.path(groundfish_processed_path, glue("{CodProjectedNAASaveFile}.Rds"))
-  )
+            to=file.path(groundfish_processed_path, glue("{CodProjectedNAASaveFile}.Rds")),
+            overwrite=TRUE
+            )
 
   file.copy(from=file.path(assessment_output_folder,glue("{CodProjectedNAASaveFile}.dta")),
-            to=file.path(groundfish_processed_path, glue("{CodProjectedNAASaveFile}.dta"))
-  )
+            to=file.path(groundfish_processed_path, glue("{CodProjectedNAASaveFile}.dta")),
+            overwrite=TRUE
+            )
 }
 
 
@@ -114,20 +116,23 @@ if (stocks %in% c("haddock","both")) {
   #Put the historical NAA on google drive (dta and Rds)
 
   file.copy(from=file.path(assessment_output_folder,glue("{HaddockHistoricalNAASaveFile}.Rds")),
-            to=file.path(groundfish_processed_path, glue("{HaddockHistoricalNAASaveFile}.Rds"))
+            to=file.path(groundfish_processed_path, glue("{HaddockHistoricalNAASaveFile}.Rds")),
+            overwrite=TRUE
   )
 
   file.copy(from=file.path(assessment_output_folder,glue("{HaddockHistoricalNAASaveFile}.dta")),
-            to=file.path(groundfish_processed_path, glue("{HaddockHistoricalNAASaveFile}.dta"))
+            to=file.path(groundfish_processed_path, glue("{HaddockHistoricalNAASaveFile}.dta")),
+            overwrite = TRUE
   )
   file.copy(from=file.path(assessment_output_folder,glue("{HaddockProjectedNAASaveFile}.Rds")),
-            to=file.path(groundfish_processed_path, glue("{HaddockProjectedNAASaveFile}.Rds"))
+            to=file.path(groundfish_processed_path, glue("{HaddockProjectedNAASaveFile}.Rds")),
+            overwrite = TRUE
   )
 
   file.copy(from=file.path(assessment_output_folder,glue("{HaddockProjectedNAASaveFile}.dta")),
-            to=file.path(groundfish_processed_path, glue("{HaddockProjectedNAASaveFile}.dta"))
-  )
-
+            to=file.path(groundfish_processed_path, glue("{HaddockProjectedNAASaveFile}.dta")),
+            overwrite = TRUE
+)
 
 }
 
