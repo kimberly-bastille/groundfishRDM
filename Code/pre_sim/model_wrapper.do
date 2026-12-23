@@ -243,7 +243,7 @@ loc get_mrip_oracle =             0  		    // Pull MRIP data.
 loc get_fes_from_gdrive=          0				// get the fes data from google drive
 loc get_mrip_site_list =          0     		// Pull MRIP site list.
 
-loc get_svdbs_data = 			 1 			// Pull Survey data.
+loc get_svdbs_data = 			 0 			// Pull Survey data.
 
 loc directed_trips_calibration =  0				// Estimate Directed Trips
 loc survey_trip_costs = 		  0 		    // Create Distributions of costs per trip (run 1x)
@@ -253,22 +253,22 @@ loc copula_modeling_calibration = 0				// Copula model in R
 loc calib_catch_per_trip_part2 =  0				// Part 2 of catch per trip
 loc compare_calib_data_to_MRIP =  0				// compare calibration output to MRIP
 loc additional_angler_dems	=     0	     		// add additional angler demographics
-loc catch_at_length_calibration=  1			   	// Generate baseline-year catch-at-length
-loc catch_at_length_project=      1			    // Generate projection-year catch-at-length
+loc catch_at_length_calibration=  0			   	// Generate baseline-year catch-at-length
+loc catch_at_length_project=      0			    // Generate projection-year catch-at-length
 
 
 loc get_fishery_choice_from_gdrive = 0			// Get files required for fishery choice model from gdrive (Lou=0 always)
-loc estimate_fishery_choice_model=   1			// Estimate fishery choice model
-loc prepare_fishery_choice_data=     1			// Generate data and parameters from fishery choice model
+loc estimate_fishery_choice_model=   0			// Estimate fishery choice model
+loc prepare_fishery_choice_data=     0			// Generate data and parameters from fishery choice model
 
-loc Rcodewrapper=                    1			// Run calibration routine in R
+loc Rcodewrapper=                    0			// Run calibration routine in R
 
 
 /********************* Push to google drive toggles*************************************/
 /********************* (versions on main should be set to 0)****************************/
 loc export_assess_to_gdrive = 0          // Export assessment to google drive
 local assess_upload = "both"	    	 // arguments for uploading. Can be "cod", "haddock", or "both"
-loc export_all_to_GDrive = 0             // Export calibration and all data to Google
+loc export_all_to_GDrive = 1             // Export calibration and all data to Google
 
 
 /********************* Dashboard Toggles  *************************************/
