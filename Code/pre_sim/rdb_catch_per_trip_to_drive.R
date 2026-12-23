@@ -63,8 +63,8 @@ groundfish_processed_path<-file.path(shared_drive_root, "socialsci","Recreationa
 )
 
 file.copy(from=file.path(output_folder,glue("{SimCPTSaveFile}.Rds")),
-          to=file.path(groundfish_processed_path, glue("{SimCPTSaveFile}.Rds",),
-                       overwrite=TRUE)
+          to=file.path(groundfish_processed_path, glue("{SimCPTSaveFile}.Rds"),
+                       overwrite=TRUE
 )
 
 message("Catch-per-trip upload complete.")
