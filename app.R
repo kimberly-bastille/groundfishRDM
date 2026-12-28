@@ -1693,123 +1693,123 @@ server <- function(input, output, session){
   shinyjs::onclick("HADaddSeason",
                    shinyjs::toggle(id = "HadSeason3", anim = TRUE))
 
-  # # Fires once per click of "Run Me": flattens the form into a long
-  # # name/value table, writes it to saved_regs/, and puts a message on the
-  # # queue that the model worker polls.
-  # regulations <- observeEvent(input$runmeplease,{
-  #   library(httr)
-  #   library(jsonlite)
-  #   library(openssl)
-  #   library(uuid)
-  #
-  #   queue_url <- Sys.getenv("GROUNDFISH_AZURE_STORAGE_QUEUE_URL",unset = NA_character_)
-  #   message("Queue URL set: ", !is.na(queue_url) && nzchar(queue_url))
-  #   message("Queue URL length: ", ifelse(is.na(queue_url), 0, nchar(queue_url)))
-  #
-  #   #' @title Put a run request on the Azure Storage queue
-  #   #' @description Posts a small JSON payload naming the run. Authentication
-  #   #'   comes entirely from the shared-access-signature token embedded in the
-  #   #'   URL, so no credentials are handled here. Azure requires the message to
-  #   #'   be base64-encoded inside a <QueueMessage> XML envelope.
-  #   #' @param run_name The run identifier the worker should look for in
-  #   #'   saved_regs/.
-  #   #' @param queue_url_sas Full SAS URL of the queue; read from the
-  #   #'   GROUNDFISH_AZURE_STORAGE_QUEUE_URL environment variable by default.
-  #   #' @return TRUE invisibly; raises an error on a non-success HTTP status.
-  #   enqueue_simple_sas <- function(run_name, queue_url_sas = Sys.getenv("GROUNDFISH_AZURE_STORAGE_QUEUE_URL")) {
-  #     stopifnot(nzchar(run_name), nzchar(queue_url_sas))
-  #
-  #     # Clean and ensure /messages endpoint
-  #     queue_url_sas <- trimws(queue_url_sas, whitespace = "\" ")
-  #     post_url <- if (grepl("/messages/?$", queue_url_sas)) {
-  #       queue_url_sas
-  #     } else {
-  #       paste0(sub("/$", "", queue_url_sas), "/messages")
-  #     }
-  #
-  #     payload <- list(
-  #       runName = run_name,
-  #       submissionId = UUIDgenerate(),
-  #       submittedAt = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
-  #     )
-  #     msg_b64 <- base64_encode(charToRaw(toJSON(payload, auto_unbox = TRUE)))
-  #     xml_body <- sprintf("<QueueMessage><MessageText>%s</MessageText></QueueMessage>", msg_b64)
-  #
-  #     res <- POST(
-  #       url = post_url,
-  #       body = xml_body,
-  #       content_type_xml()
-  #     )
-  #     stop_for_status(res)
-  #     invisible(TRUE)
-  #   }
-  #
-  #   print(Sys.getenv("GROUNDFISH_AZURE_STORAGE_QUEUE_URL"))
-  #
-  #   regulations <- NULL
-  #   # The naming convention in `input` is what downstream code parses:
-  #   # <species><mode>_seas<n>_<op|cl> for season endpoints, and
-  #   # <species><mode>_<n>_<bag|len> for bag limits and minimum sizes.
-  #
-  #   codregs <- data.frame(run_name = c(Run_Name()),
-  #                         input =  c("codFH_seas1_op", "codFH_seas1_cl", "codPR_seas1_op", "codPR_seas1_cl",
-  #                                    "codFH_seas2_op", "codFH_seas2_cl", "codPR_seas2_op", "codPR_seas2_cl",
-  #
-  #                                    "codFH_1_bag", "codPR_1_bag", "codFH_2_bag" , "codPR_2_bag",
-  #
-  #                                    "codFH_1_len", "codPR_1_len", "codFH_2_len", "codPR_2_len"),
-  #                         value =  c(as.character(input$CodFH_seas1[1]), as.character(input$CodFH_seas1[2]),
-  #                                    as.character(input$CodPR_seas1[1]), as.character(input$CodPR_seas1[2]),
-  #                                    as.character(input$CodFH_seas2[1]), as.character(input$CodFH_seas2[2]),
-  #                                    as.character(input$CodPR_seas2[1]), as.character(input$CodPR_seas2[2]),
-  #
-  #                                    as.character(input$CodFH_1_bag), as.character(input$CodPR_1_bag),
-  #                                    as.character(input$CodFH_2_bag), as.character(input$CodPR_2_bag),
-  #
-  #                                    as.character(input$CodFH_1_len), as.character(input$CodPR_1_len),
-  #                                    as.character(input$CodFH_2_len), as.character(input$CodPR_2_len)))
-  #
-  #
-  #   hadregs <- data.frame(run_name = c(Run_Name()),
-  #                         input =  c("hadFH_seas1_op", "hadFH_seas1_cl", "hadPR_seas1_op", "hadPR_seas1_cl",
-  #                                    "hadFH_seas2_op", "hadFH_seas2_cl", "hadPR_seas2_op", "hadPR_seas2_cl",
-  #                                    "hadFH_seas3_op", "hadFH_seas3_cl", "hadPR_seas3_op", "hadPR_seas3_cl",
-  #
-  #                                    "hadFH_1_bag", "hadPR_1_bag", "hadFH_2_bag" , "hadPR_2_bag", "hadFH_3_bag", "hadPR_3_bag",
-  #
-  #                                    "hadFH_1_len", "hadPR_1_len", "hadFH_2_len", "hadPR_2_len",  "hadFH_3_len", "hadPR_3_len"),
-  #
-  #
-  #                         value =  c(as.character(input$HadFH_seas1[1]), as.character(input$HadFH_seas1[2]),
-  #                                    as.character(input$HadPR_seas1[1]), as.character(input$HadPR_seas1[2]),
-  #                                    as.character(input$HadFH_seas2[1]), as.character(input$HadFH_seas2[2]),
-  #                                    as.character(input$HadPR_seas2[1]), as.character(input$HadPR_seas2[2]),
-  #                                    as.character(input$HadFH_seas3[1]), as.character(input$HadFH_seas3[2]),
-  #                                    as.character(input$HadPR_seas3[1]), as.character(input$HadPR_seas3[2]),
-  #
-  #                                    as.character(input$HadFH_1_bag), as.character(input$HadPR_1_bag),
-  #                                    as.character(input$HadFH_2_bag), as.character(input$HadPR_2_bag),
-  #                                    as.character(input$HadFH_3_bag), as.character(input$HadPR_3_bag),
-  #
-  #                                    as.character(input$HadFH_1_len), as.character(input$HadPR_1_len),
-  #                                    as.character(input$HadFH_2_len), as.character(input$HadPR_2_len),
-  #                                    as.character(input$HadFH_3_len), as.character(input$HadPR_3_len)))
-  #
-  #
-  #   regulations <- regulations %>% rbind(codregs, hadregs)
-  #
-  #   print("before regs write")
-  #   # File name uses the raw input, while the run_name column inside the file
-  #   # uses the underscore-sanitized Run_Name(); the two can therefore differ.
-  #   readr::write_csv(regulations, file = here::here(paste0("saved_regs/regs_", input$Run_Name, ".csv")))
-  #
-  #   print("enqueue triggered")
-  #   enqueue_simple_sas(input$Run_Name)
-  #   print("enqueued")
-  #
-  #   return(regulations)
-  #
-  # })
+  # Fires once per click of "Run Me": flattens the form into a long
+  # name/value table, writes it to saved_regs/, and puts a message on the
+  # queue that the model worker polls.
+  regulations <- observeEvent(input$runmeplease,{
+    library(httr)
+    library(jsonlite)
+    library(openssl)
+    library(uuid)
+
+    queue_url <- Sys.getenv("GROUNDFISH_AZURE_STORAGE_QUEUE_URL",unset = NA_character_)
+    message("Queue URL set: ", !is.na(queue_url) && nzchar(queue_url))
+    message("Queue URL length: ", ifelse(is.na(queue_url), 0, nchar(queue_url)))
+
+    #' @title Put a run request on the Azure Storage queue
+    #' @description Posts a small JSON payload naming the run. Authentication
+    #'   comes entirely from the shared-access-signature token embedded in the
+    #'   URL, so no credentials are handled here. Azure requires the message to
+    #'   be base64-encoded inside a <QueueMessage> XML envelope.
+    #' @param run_name The run identifier the worker should look for in
+    #'   saved_regs/.
+    #' @param queue_url_sas Full SAS URL of the queue; read from the
+    #'   GROUNDFISH_AZURE_STORAGE_QUEUE_URL environment variable by default.
+    #' @return TRUE invisibly; raises an error on a non-success HTTP status.
+    enqueue_simple_sas <- function(run_name, queue_url_sas = Sys.getenv("GROUNDFISH_AZURE_STORAGE_QUEUE_URL")) {
+      stopifnot(nzchar(run_name), nzchar(queue_url_sas))
+
+      # Clean and ensure /messages endpoint
+      queue_url_sas <- trimws(queue_url_sas, whitespace = "\" ")
+      post_url <- if (grepl("/messages/?$", queue_url_sas)) {
+        queue_url_sas
+      } else {
+        paste0(sub("/$", "", queue_url_sas), "/messages")
+      }
+
+      payload <- list(
+        runName = run_name,
+        submissionId = UUIDgenerate(),
+        submittedAt = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
+      )
+      msg_b64 <- base64_encode(charToRaw(toJSON(payload, auto_unbox = TRUE)))
+      xml_body <- sprintf("<QueueMessage><MessageText>%s</MessageText></QueueMessage>", msg_b64)
+
+      res <- POST(
+        url = post_url,
+        body = xml_body,
+        content_type_xml()
+      )
+      stop_for_status(res)
+      invisible(TRUE)
+    }
+
+    print(Sys.getenv("GROUNDFISH_AZURE_STORAGE_QUEUE_URL"))
+
+    regulations <- NULL
+    # The naming convention in `input` is what downstream code parses:
+    # <species><mode>_seas<n>_<op|cl> for season endpoints, and
+    # <species><mode>_<n>_<bag|len> for bag limits and minimum sizes.
+
+    codregs <- data.frame(run_name = c(Run_Name()),
+                          input =  c("codFH_seas1_op", "codFH_seas1_cl", "codPR_seas1_op", "codPR_seas1_cl",
+                                     "codFH_seas2_op", "codFH_seas2_cl", "codPR_seas2_op", "codPR_seas2_cl",
+
+                                     "codFH_1_bag", "codPR_1_bag", "codFH_2_bag" , "codPR_2_bag",
+
+                                     "codFH_1_len", "codPR_1_len", "codFH_2_len", "codPR_2_len"),
+                          value =  c(as.character(input$CodFH_seas1[1]), as.character(input$CodFH_seas1[2]),
+                                     as.character(input$CodPR_seas1[1]), as.character(input$CodPR_seas1[2]),
+                                     as.character(input$CodFH_seas2[1]), as.character(input$CodFH_seas2[2]),
+                                     as.character(input$CodPR_seas2[1]), as.character(input$CodPR_seas2[2]),
+
+                                     as.character(input$CodFH_1_bag), as.character(input$CodPR_1_bag),
+                                     as.character(input$CodFH_2_bag), as.character(input$CodPR_2_bag),
+
+                                     as.character(input$CodFH_1_len), as.character(input$CodPR_1_len),
+                                     as.character(input$CodFH_2_len), as.character(input$CodPR_2_len)))
+
+
+    hadregs <- data.frame(run_name = c(Run_Name()),
+                          input =  c("hadFH_seas1_op", "hadFH_seas1_cl", "hadPR_seas1_op", "hadPR_seas1_cl",
+                                     "hadFH_seas2_op", "hadFH_seas2_cl", "hadPR_seas2_op", "hadPR_seas2_cl",
+                                     "hadFH_seas3_op", "hadFH_seas3_cl", "hadPR_seas3_op", "hadPR_seas3_cl",
+
+                                     "hadFH_1_bag", "hadPR_1_bag", "hadFH_2_bag" , "hadPR_2_bag", "hadFH_3_bag", "hadPR_3_bag",
+
+                                     "hadFH_1_len", "hadPR_1_len", "hadFH_2_len", "hadPR_2_len",  "hadFH_3_len", "hadPR_3_len"),
+
+
+                          value =  c(as.character(input$HadFH_seas1[1]), as.character(input$HadFH_seas1[2]),
+                                     as.character(input$HadPR_seas1[1]), as.character(input$HadPR_seas1[2]),
+                                     as.character(input$HadFH_seas2[1]), as.character(input$HadFH_seas2[2]),
+                                     as.character(input$HadPR_seas2[1]), as.character(input$HadPR_seas2[2]),
+                                     as.character(input$HadFH_seas3[1]), as.character(input$HadFH_seas3[2]),
+                                     as.character(input$HadPR_seas3[1]), as.character(input$HadPR_seas3[2]),
+
+                                     as.character(input$HadFH_1_bag), as.character(input$HadPR_1_bag),
+                                     as.character(input$HadFH_2_bag), as.character(input$HadPR_2_bag),
+                                     as.character(input$HadFH_3_bag), as.character(input$HadPR_3_bag),
+
+                                     as.character(input$HadFH_1_len), as.character(input$HadPR_1_len),
+                                     as.character(input$HadFH_2_len), as.character(input$HadPR_2_len),
+                                     as.character(input$HadFH_3_len), as.character(input$HadPR_3_len)))
+
+
+    regulations <- regulations %>% rbind(codregs, hadregs)
+
+    print("before regs write")
+    # File name uses the raw input, while the run_name column inside the file
+    # uses the underscore-sanitized Run_Name(); the two can therefore differ.
+    readr::write_csv(regulations, file = here::here(paste0("saved_regs/regs_", input$Run_Name, ".csv")))
+
+    print("enqueue triggered")
+    enqueue_simple_sas(input$Run_Name)
+    print("enqueued")
+
+    return(regulations)
+
+  })
 
   observeEvent(input$runmeplease, {
     output$message <- renderText(paste0("Policy ", input$Run_Name," saved - your model run has been queued. Results will appear when the processing completes. Be sure to change the policy name before submitting again."))
