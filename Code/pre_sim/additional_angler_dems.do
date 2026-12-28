@@ -82,9 +82,10 @@ scalar a5g = a5     // rename to avoid clash with a5 scalar
 /******************************************************************************/
 /******************************************************************************/
 
-display "Attaching angler demographics to catch-per-trip draws 1..$ndraws ..."
+display "Attaching angler demographics to catch-per-trip draws for draws 1 to $ndraws"
+di " A status report will print every 10 draws." 
 
-forvalues i = 1/$ndraws {
+quietly forvalues i = 1/$ndraws {
 
 	*local i=1
 	   use "$calib_catch_draws_cd\calib_catch_draws_`i'.dta", clear
@@ -160,9 +161,12 @@ forvalues i = 1/$ndraws {
 	   sort draw mode date tripid catch
 	   
 	   save  "$calib_catch_draws_cd\calib_catch_draws_`i'.dta", replace
-	}
+	   if mod(`i',10)==0{
+			noisily display "additional_angler_dems.do finished attaching demographics to draw `i'"
+	   }
+}
 
-display "Finished attaching angler demographics to all $ndraws draws."
+display "additional_angler_dems.do has finished attaching angler demographics to all $ndraws draws."
 
 
 			

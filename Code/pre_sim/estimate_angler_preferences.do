@@ -111,6 +111,16 @@ eststo m0_gf: cmxtmixlogit choice cost ///
 					
 estimates save "$misc_data_cd\m0_gf.ster", replace 			
 
+
+*Retain estimation sample demographics needed for fishery simulation
+preserve
+keep if e(sample)
+keep qtid fish_pref_more own_boat
+duplicates drop 
+save "$misc_data_cd\choice_exp_angler_dems.dta", replace
+restore 
+
+
 global params
 forv x=1/$ndraws{
 local K=e(k) //-e(krnd)

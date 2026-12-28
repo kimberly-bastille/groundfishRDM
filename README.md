@@ -2,7 +2,7 @@
 
 Recreational Decision Support Tool (RecDST) for Gulf of Maine Cod and Haddock.
 
-Last updated September 10, 2026
+Last updated December 14, 2026
 
 ## Overview
 
@@ -101,56 +101,38 @@ One command runs the whole pipeline. groundfishRDM chains its two wrappers: the 
 do Code/pre_sim/model_wrapper.do
 ```
 
-Execution order and the controlling toggle for each step:
-
+Execution order and the controlling toggle for each step this begins section D -- look at this section in the `model_wrapper.do` code.
 ```
- 0.                                   developer_setup_stata.do          (unconditional)
- 1.  pull_assessment                  get_assessment_from_gdrive.do
- 2.  pull_MRIP                        get_mrip_oracle.R → tidyup_mrip_data_fromR.do
- 3.  processMRIP                      MRIP_column_cases.do              ["dead code" per source]
- 4.  assemblemriplists                MRIP_lists.do                     ["dead code" per source]
- 5.  estimate_dtrips                  directed_trips_calibration.do
-       5a.                            └─ set_regulations.do             (nested, unconditional)
- 6.  costs_per_trip                   survey_trip_costs.do
- 7.  draw_angler_preferences          estimate_angler_preferences.do
- 8.  catch_per_trip1                  calibration_catch_per_trip_part1.do
- 9.  copula_in_R                      copula_modeling_calibration.R
-10.  catch_per_trip2                  calibration_catch_per_trip_part2.do
-11.  compare_calibration_MRIP         compare_calibration_data_to_MRIP.do
-12.  prep_cpt_for_dashboard           rdb_processing_catch_per_trip.do
-13.  Rpush_cpt_to_gdrive              rdb_catch_per_trip_to_drive.R
-14.  angler_demogs                    additional_angler_dems.do
-15.  generate_baseline                catch_at_length_calibration.do
-                                        └─ catch_at_length_programs.do  (loaded, not toggled)
-16.  prep_catch_at_length_for_dash    rdb_catch_at_length.do
-17.  Rpush_catch_at_length_to_gdrive  rdb_catch_at_len_to_drive.R
-18.  catch_at_length_project          catch_at_length_projection.do
-                                        └─ catch_at_length_programs.do  (loaded, not toggled)
-19.  run_calibration                  Code/sim/R code wrapper.R
-       19a.                           ├─ developer_setup.R
-       19b.                           ├─ calibrate_rec_catch0.R              ["STEP 1"]
-       19c.                           ├─ calibration_routine.R               ["STEP 2"]
-                                      │    └─ calibrate_rec_catch1.R  (re-sourced in loops)
-       19d.                           └─ export_to_GoogleDrive.R
+/******************************************************************************/
+/******************************************************************************/
+/* Section D: Execution control (toggle each pipeline step on/off) */
+/******************************************************************************/
+/******************************************************************************/
 ```
 
-**About the toggles.** All 19 are Stata *locals* (not globals), defined in one contiguous
+
+**About the toggles.** All toggles are Stata *locals* (not globals), defined in one contiguous
 block in Section D ("Execution control") of `model_wrapper.do`, uniformly `0`/`1`,
 uniformly checked via `` if `toggle' ``. Setting one to `0` deletes nothing — it just
 skips that step, which is normal when its output already exists on disk. **The committed
 values are not defaults.** They are whatever the last developer ran, and they change from
 commit to commit; check Section D before every run and set each toggle for the run you
-intend. `processMRIP` and `assemblemriplists` are labeled "(dead code)" in the wrapper's
-own comments and are expected to stay `0`.
+intend. 
 
-A 20th flag, `proto`, sits just below the toggles. It gates no script: when it is `1` the
-wrapper overwrites `$ndraws` (set to 101 in Section A) with a small number for fast
-prototyping runs. Like the toggles, its committed value reflects the last run, not a
-default; a production run needs `proto = 0`. The wrapper prints a reminder at the end of
-its log when `proto` was on.
+The `final_data_prep` flag sits just below the toggles. It is designed to be a minor annoyance.  
+If you are testing and prototyping code, please keep this set to 0.
+When set to zero, `$ndraws` is set to 5 to enable a fast prototyping. It also will make just 1-2 prompts to 
+verify that your are properly set up.  You can adjust `$ndraws` interactively when `final_data_prep==0.`
 
+When you are doing the final data prep, set this to 1.  When this happens, stata will 
+prompt you to confirm that the globals in the data processing step are properly set. 
+Take your time to confirm that they are, it just takes a few seconds.
 
-Two steps are slow enough to look hung but are not: `pull_MRIP` (the Oracle pull) and `copula_in_R` — the latter carries an explicit "this takes a while and will look like it's hung. it's not" comment. Two steps are commented "run 1x" (`costs_per_trip`, `draw_angler_preferences`), implying they are not meant to be re-run every pass.
+Two steps are slow enough to look hung but are not: `pull_MRIP` (the Oracle pull) 
+and `copula_in_R` — the latter carries an explicit "this takes a while and will 
+look like it's hung. it's not" comment. Two steps are commented "run 1x" 
+(`costs_per_trip`, `draw_angler_preferences`), implying they are not meant to be
+re-run every pass.
 
 `set_regulations.do` requires **manual editing every year** to enter status-quo regulations for the calibration and projection years. It is reached only through `estimate_dtrips`; the wrapper never calls it directly.
 
@@ -164,37 +146,52 @@ Rscript Run_Model.R <Run_Name>
 
 This path has **no code-level link** to either wrapper or to `app.R`. It consumes files the wrappers produce, but the connection is a shared-filesystem convention rather than a call. In production, `app.R` enqueues an Azure Storage queue message and a separate worker (`keda/consume_and_run.sh`, running the `Dockerfile.RmodelGroundFish` image) picks it up and executes this command.
 
-Scripts with no confirmed caller anywhere in the repo — `RP_data_analysis.do`,
-`baseline_and_projected_NAL.do`, `get_cod_assessment_data.R`,
-`get_haddock_assessment_data.R`, `get_commercial_landings.R`
+Scripts with no confirmed caller anywhere in the repo — `RP_data_analysis.do` and `baseline_and_projected_NAL.do`, 
 — are legacy, exploratory, or run manually. 
 
-The two `get_*_assessment_data.R` scripts are how the the pre-computed assessment files that step 1 downloads are generated in
+The two `process_*_assessment_data.R` scripts are how the the pre-computed assessment files that step 1 downloads are generated in
 the first place
 
 ## Data Flow Summary
 
 ```         
-External sources
-  MRIP survey (Oracle)   Stock assessment (WHAM, via Google Drive)   NEFSC trawl survey
+  STAGE 1 - Data Acquisition.  This state collects and tidies up data. 
+  MRIP survey (Oracle)   Stock assessment (WHAM, via Google Drive)   NEFSC trawl survey (Oracle)
         │                              │                                    │
         └──────────────────────────────┴────────────────────────────────────┘
                                        ▼
-  STAGE 1 — Stata, Code/pre_sim/            [model_wrapper.do]
+  STAGE 2 — Mix of Stata and R,controlled by     [model_wrapper.do]
     survey-weighted domain estimation of directed trips and catch per trip;
-    trip-cost and angler-preference draws; catch-at-length for calibration and
-    projection years via an age-length key
+    trip-cost and angler-preference draws; 
         → directed trip draws, baseline MRIP catch, baseline catch-at-length
                                        ▼
     copula_modeling_calibration.R  — correlated cod/haddock catch draws per trip
                                        ▼
-  STAGE 2 — R, Code/sim/                    [R code wrapper.R]
+    STAGE 3 — catch at length  calibration and projection [model_wrapper.do]
+    catch-at-length for calibration and
+    projection years via an age-length key
+                                       ▼
+    STAGE 4 —Fishery choice submodel [model_wrapper.do]
+    Estimates and integrates the fishery choice submodel, which enables better predictions of openings and closing
+                                       ▼
+
+  STAGE 5 — R, Code/sim/                    [R code wrapper.R]
     iterative reallocation of harvest and discards until simulated totals match
     MRIP; non-converging draws filtered out; results written as .fst for fast
     Shiny loading
         → calibrated_model_stats, base_outcomes_*, n_choice_occasions_*
                                        ▼
-  STAGE 3 — R projection                    [Run_Model.R → RecDST/model_run.R]
+
+  STAGE 6 — Push data                    [controlled by options in model_wrapper.do]
+    pushed various data from the users local machine to google drive. We have adopted the
+    convention to mount our shared google drive to E.  This makes writing and downloading much
+    faster and moves us out of the tidyverse API, which had caused some occasional difficulties.
+    
+    This stage pushes data to that google drive folder, which is where the data dashboard looks for it.
+    Some files are also then transferred to our cloud based model
+                                       ▼
+
+  STAGE 7 — R projection                    [Run_Model.R → RecDST/model_run.R]
     applies a user's regulation scenario, runs the discrete-choice simulation in
     parallel across draws, aggregates with uncertainty
         → output/<run>.csv   (long format: model, species, mode, draw, metric, value)
@@ -202,11 +199,9 @@ External sources
   SHINY — app.R
     reads output/*.csv and saved_regs/*.csv; writes saved_regs/regs_<name>.csv and
     enqueues a job message. Never runs the model itself.
+  
+    
 ```
-
-Both hand-offs out of Stage 2 are filesystem-only. The Stata → R hand-off (Stage 1 → 2) is the pipeline's one true code-level chain.
-
-Cross-script state is carried almost entirely by Stata **global macros** set in the wrapper and read by every script that runs afterwards in the same session — paths (`$misc_data_cd`, `$figure_cd`, `$gfdatadir`, `$calib_catch_draws_cd`), settings (`$ndraws`, `$seed 03211990`), and in some cases whole filter expressions (`$calibration_year` expands to a complete `if` condition). A script that expects a global the wrapper did not set will silently do the wrong thing rather than error. The R side follows the same pattern with global-environment objects set at the top of `R code wrapper.R` (`code_cd`, the `final_process_*_cd` paths, `n_simulations`, `n_draws`) and consumed implicitly by everything it sources.
 
 ## Running the Shiny Application
 
@@ -231,7 +226,22 @@ Neither `output/` nor `saved_regs/` is in the repository — both are gitignored
 
 ## Known Issues & Technical Debt
 
-**Pipeline structure** - The Stage 3 projection path (`Run_Model.R` → `model_run.R`) has no code-level tie to the wrappers or to `app.R`. It works, but nothing in the repository enforces or records that it must run after Stage 2 and before the app is refreshed. - `$developer` (Stata) and `developer` (R) are required but defined nowhere in the repo. - `MRIP_column_cases.do` and `MRIP_lists.do` are self-labeled "(dead code)" and default OFF. If `assemblemriplists` is ever flipped on, `$catchlist`/`$triplist`/`$b2list`/ `$sizelist` silently switch from one consolidated file each to many per-wave files. - `R code wrapper.R` line 137 references `predict_rec_catch.R`, which does not exist under that name — a stale, commented-out reference.
+**Pipeline structure** 
+
+- There is code to process assessment data and the push it to google drive. 
+Subsequent code fetches from google drive and puts it in a different place. 
+The downstream code looks to that different place. This was done for a reason, probably
+because one developer has done the assessment runs, and another does the rest of the pipeline.
+This is not a great reason.
+
+- The Stage 3 projection path (`Run_Model.R` → `model_run.R`) has no code-level tie to the wrappers or to `app.R`.
+It works, but nothing in the repository enforces or records that it must run after Stage 2 and before the app is refreshed. 
+
+- `$developer` (Stata) and `developer` (R) are required but defined nowhere in the repo. A user must set this in their stata `profile.do` or R `.Rprofile`
+
+- `MRIP_column_cases.do` is dead code, which should be retired.
+-  `MRIP_lists.do` is used  by the `fishery_choice` submodel. 
+
 
 ## Documentation Index
 

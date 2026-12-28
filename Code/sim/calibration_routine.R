@@ -502,10 +502,8 @@ for (s in season_draw) {
         cod_row<- cod1[["best_row"]]
         hadd_row<- hadd1[["best_row"]]
 
-        # Note: these progress prints pass a literal iter_used = 0, so the
-        # "Iteration:" line always shows 0 rather than the running counter.
-        print_calib_progress_cod(cod_row, iter_used = 0, s = s, md = md, i = i)
-        print_calib_progress_hadd(hadd_row, iter_used = 0, s = s, md = md, i = i)
+        print_calib_progress_cod(cod_row, iter_used = iter_used, s = s, md = md, i = i)
+        print_calib_progress_hadd(hadd_row, iter_used = iter_used, s = s, md = md, i = i)
 
         iter_used <- iter_used + 1L
 
