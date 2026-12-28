@@ -188,7 +188,7 @@ CV should therefore be interpreted as the economic value of a change in expected
 
 ### Compensating Variation figures
 
-Select the "Economic effects on anglers (CV)" box to add two figures, one for cod and one for haddock. Each figure plots compensating variation on the horizontal axis, in millions of dollars, against that species' total recreational mortality on the vertical axis. A reference line marks the sub-ACL. These figures show the trade-off between conservation and economic outcomes. Two regulatory scenarios producing similar levels recreational mortality can differ more widely in their expected economic impact to anglers. Scenarios farther to the left have lower CV and therefore represent better outcomes for anglers, all else equal.
+Select the "Economic effects on anglers (CV)" box to add two figures, one for cod and one for haddock. Each figure plots compensating variation on the horizontal axis, in millions of dollars, against that species' total recreational mortality on the vertical axis. A reference line marks the sub-ACL. These figures show the trade-off between conservation and economic outcomes. Two regulatory scenarios producing similar levels of recreational mortality can differ in their expected economic impact to anglers. Scenarios farther to the left have lower CV and therefore represent better outcomes for anglers, all else equal.
 
 ------------------------------------------------------------------------
 
@@ -255,4 +255,4 @@ The mortality columns and the "% under" columns should be interpreted using the 
 
 ## Questions or Feedback
 
-If you have questions about this tool, need help interpreting a regulatory scenario, or want to suggest an improvement, contact the RecDST team at [nefsc.recdst\@noaa.gov](mailto:nefsc.recdst@noaa.gov){.email}.
+If you have questions about this tool, need help interpreting a regulatory scenario, or want to suggest an improvement, contact the RecDST team at [nefsc.recdst\@noaa.gov](mailto:nefsc.recdst@noaa.gov).
