@@ -213,7 +213,9 @@ ui <- fluidPage(
 
               div(
                 style = "margin-bottom: 40px; margin-top: 20px;",
-                actionButton("runmeplease", "Run Me")
+                actionButton("runmeplease", "Run Me"),
+                div(style = "margin-top: 15px; font-weight: bold;",
+                    textOutput("displaymessage"))
               ),
 
               fluidRow(
@@ -362,13 +364,13 @@ server <- function(input, output, session){
   #   output$displaymessage <- renderText(paste0("Policy ", input$Run_Name, " saved - your model run has been queued. ..."))
   # })
 
-  observeEvent(input$runmeplease, {
-    policy_name <- input$Run_Name   # captured once, at click time
-    output$displaymessage <- renderText(
-      paste0("Policy ", policy_name, " saved - your model run has been queued. ",
-             "Be sure to change the policy name before submitting again.")
-    )
-  })
+  # observeEvent(input$runmeplease, {
+  #   policy_name <- input$Run_Name   # captured once, at click time
+  #   output$displaymessage <- renderText(
+  #     paste0("Policy ", policy_name, " saved - your model run has been queued. ",
+  #            "Be sure to change the policy name before submitting again.")
+  #   )
+  # })
 
   library(magrittr)
   library(ggplot2)
@@ -1807,17 +1809,32 @@ server <- function(input, output, session){
     # uses the underscore-sanitized Run_Name(); the two can therefore differ.
     readr::write_csv(regulations, file = here::here(paste0("saved_regs/regs_", input$Run_Name, ".csv")))
 
-    print("enqueue triggered")
-    enqueue_simple_sas(input$Run_Name)
-    print("enqueued")
+    # print("enqueue triggered")
+    # enqueue_simple_sas(input$Run_Name)
+    # print("enqueued")
 
     return(regulations)
 
+    policy_name <- input$Run_Name
+
+    status <- tryCatch({
+      enqueue_simple_sas(policy_name)
+      paste0("Policy ", policy_name, " saved - your model run has been queued. ",
+             "Results will appear when processing completes. ",
+             "Be sure to change the policy name before submitting again.")
+    }, error = function(e) {
+      message("Enqueue failed: ", conditionMessage(e))
+      paste0("Policy ", policy_name, " was saved, but the model run could not be queued. ",
+             "Please try again or contact the app administrator.")
+    })
+
+    output$displaymessage <- renderText(status)
+
   })
 
 
-  observeEvent(input$runmeplease, {
-    output$message <- renderText(paste0("Policy ", input$Run_Name," saved - your model run has been queued. Results will appear when the processing completes. Be sure to change the policy name before submitting again."))
-  })
+  # observeEvent(input$runmeplease, {
+  #   output$message <- renderText(paste0("Policy ", input$Run_Name," saved - your model run has been queued. Results will appear when the processing completes. Be sure to change the policy name before submitting again."))
+  # })
 }
 shiny::shinyApp(ui = ui, server = server)
