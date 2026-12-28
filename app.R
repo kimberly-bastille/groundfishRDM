@@ -1809,12 +1809,6 @@ server <- function(input, output, session){
     # uses the underscore-sanitized Run_Name(); the two can therefore differ.
     readr::write_csv(regulations, file = here::here(paste0("saved_regs/regs_", input$Run_Name, ".csv")))
 
-    # print("enqueue triggered")
-    # enqueue_simple_sas(input$Run_Name)
-    # print("enqueued")
-
-    return(regulations)
-
     policy_name <- input$Run_Name
 
     status <- tryCatch({
