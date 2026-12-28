@@ -162,7 +162,7 @@ Recreational mortality is the weight of fish harvested plus the weight of releas
 
 Two reference lines are drawn on the chart. A dashed vertical line marks the recreational cod sub-ACL, and a dashed horizontal line marks the recreational haddock sub-ACL. Points to the left of the cod line are below the cod sub-ACL; points below the haddock line are below the haddock sub-ACL; points in the lower-left region meet both sub-ACLs.
 
-Hovering over the points provides additional information about uncertainty. It shows the percentage of draws in which cod mortality is at or below the cod sub-ACL. A higher percentage means the scenario remains below the cod limit across a wider range of plausible fishery conditions represented by the model. Two scenarios can have similar median mortality but different colors if one stays below the cod sub-ACL more consistently across draws.
+Hovering over the points provides additional information about uncertainty. It shows the percentage of draws in which cod mortality is at or below the cod sub-ACL. A higher percentage means the scenario remains below the cod limit across a wider range of plausible fishery conditions represented by the model. Two scenarios can have similar median mortality but one scenario may stay below the cod sub-ACL more consistently across draws.
 
 A note on the legend: it lists a second category for the haddock limit tied to point size, but every point is currently drawn the same size, so that part of the legend has no visual effect. Use the summary table for the percentage of draws below the haddock sub-ACL. Hover over any point to see the detailed numbers behind it.
 
