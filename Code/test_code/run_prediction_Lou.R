@@ -31,19 +31,19 @@ final_process_calib_catch_cd="D:/Shared drives/NMFS NEC READ SSB/socialsci/Recre
 test_results_cd="E:/Lou_projects/groundfishRDM/2027_mgt_cycle/simulation_testing"
 
 
-# final_process_data_cd="E:/Lou_projects/groundfishRDM/2027_mgt_cycle"
-# final_process_outcomes_cd="E:/Lou_projects/groundfishRDM/2027_mgt_cycle/base_outcomes"
-# final_process_choice_occasions_cd="E:/Lou_projects/groundfishRDM/2027_mgt_cycle/n_choice_occasions"
-# final_process_misc_cd="E:/Lou_projects/groundfishRDM/2027_mgt_cycle/miscellaneous"
-# final_process_calib_catch_cd="E:/Lou_projects/groundfishRDM/2027_mgt_cycle/calib_catch_draws"
-# test_results_cd="E:/Lou_projects/groundfishRDM/2027_mgt_cycle/simulation_testing"
+final_process_data_cd="E:/Lou_projects/groundfishRDM/2027_mgt_cycle"
+final_process_outcomes_cd="E:/Lou_projects/groundfishRDM/2027_mgt_cycle/base_outcomes"
+final_process_choice_occasions_cd="E:/Lou_projects/groundfishRDM/2027_mgt_cycle/n_choice_occasions"
+final_process_misc_cd="E:/Lou_projects/groundfishRDM/2027_mgt_cycle/miscellaneous"
+final_process_calib_catch_cd="E:/Lou_projects/groundfishRDM/2027_mgt_cycle/calib_catch_draws"
+test_results_cd="E:/Lou_projects/groundfishRDM/2027_mgt_cycle/simulation_testing"
 
 
 # -----------------------------------------------------------------------------
 # User-facing controls
 # -----------------------------------------------------------------------------
-draws         <- 1:10
-n_simulations <- 10
+draws         <- 1:101
+n_simulations <- 101
 mode_draw     <- c("pr", "fh")
 season_draw   <- c("summer", "winter")
 draws         <- if (exists("draws")) draws else seq_len(n_simulations)
@@ -85,13 +85,13 @@ directed_trips<-directed_trips %>%
 #   )
 
 # close cod and haddock October
-directed_trips <- directed_trips %>%
-  dplyr::mutate(
-    cod_bag  = dplyr::if_else(month(date_parsed) ==10 , 0, cod_bag),
-    hadd_bag = dplyr::if_else(month(date_parsed) ==10 , 0, hadd_bag),
-    cod_min  = dplyr::if_else(month(date_parsed) ==10 , 100, cod_min),
-    hadd_min = dplyr::if_else(month(date_parsed) ==10 , 100, hadd_min),
-  )
+# directed_trips <- directed_trips %>%
+#   dplyr::mutate(
+#     cod_bag  = dplyr::if_else(month(date_parsed) ==10 , 0, cod_bag),
+#     hadd_bag = dplyr::if_else(month(date_parsed) ==10 , 0, hadd_bag),
+#     cod_min  = dplyr::if_else(month(date_parsed) ==10 , 100, cod_min),
+#     hadd_min = dplyr::if_else(month(date_parsed) ==10 , 100, hadd_min),
+#   )
 
 directed_trips<-directed_trips %>%
   dplyr::mutate(
@@ -209,10 +209,11 @@ prediction_long[, species := data.table::fcase(
 )]
 
 # Save test output here
-write_xlsx(prediction_long, file.path(test_results_cd, "lou_local_RPchoicemodel_test.xlsx"))
+#write_xlsx(prediction_long, file.path(test_results_cd, "lou_local_RPchoicemodel_test.xlsx"))
 #write_xlsx(prediction_long, file.path(test_results_cd, "test_sim_SQ_10_15_26.xlsx"))
 #write_xlsx(prediction_long, file.path(test_results_cd, "test_sim_sizeminus2_9_9_26.xlsx"))
 #write_xlsx(prediction_long, file.path(test_results_cd, "test_sim_sizeplus2_9_9_26.xlsx"))
+write_xlsx(prediction_long, file.path(test_results_cd, "test_SQ_12_29_26.xlsx"))
 
 
 
