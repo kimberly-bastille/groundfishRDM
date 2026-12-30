@@ -2,17 +2,17 @@
 
 This Decision Support Tool (DST) helps fishery management stakeholders answer a practical question: if we set a particular combination of seasons, bag limits, and minimum sizes for recreational cod and haddock next fishing year, what is likely to happen? The DST projects recreational fishing mortality, the number of fishing trips anglers are expected to take, and changes in angler well-being under different combinations of fishing regulations.
 
-The tool is built for fishery managers, agency staff, and other stakeholders who need to compare candidate management measures before a decision. This guide explains how the DST works, walks through the app, and describes how to interpret the results.
+The tool is built for fishery managers, agency staff, and other stakeholders who need to compare candidate management measures before a decision. This guide explains how the DST works, walks through the app, and describes how to interpret the results.\
 
 ## Overview
 
 Managing recreational fisheries presents challenges that differ from those in commercial fisheries. In many commercial fisheries, landings are reported and monitored in near real time, allowing managers to track catch against a quota and take in-season action when necessary. Recreational fisheries involve a much larger and more dispersed population of participants, and catch and effort are typically estimated through surveys rather than observed comprehensively in real time. As a result, managers generally cannot directly control aggregate recreational harvest to meet a recreational harvest limit. Instead, they set seasons, bag limits, and size limits that are expected to achieve management objectives.
 
-These regulations affect recreational fishing mortality through two related pathways. First, they directly affect what happens on a fishing trip by determining which encountered fish anglers can retain and which must be released. Second, regulations can change the expected quality and value of a fishing trip, causing anglers to change how often they go fishing. Realized recreational fishing mortality therefore depends both on the direct effects of regulations on catch and disposition and on anglers' behavioral responses to those regulations. The DST takes both pathways into account when projecting fishery-wide outcomes.
+These regulations affect recreational fishing mortality through two related pathways. First, they directly affect what happens on a fishing trip by determining which encountered fish anglers can retain and which must be released. Second, regulations can change the expected quality and value of a fishing trip, causing anglers to change how often they go fishing. Realized recreational fishing mortality therefore depends both on the direct effects of regulations on catch and disposition and on anglers' behavioral responses to those regulations. The DST takes both pathways into account when projecting fishery-wide outcomes.\
 
 ### What the tool is built on
 
-Four kinds of information feed the tool.
+Five kinds of information feed the tool.
 
 **What anglers value.** In 2025, anglers in Maine, New Hampshire, and Massachusetts were surveyed about their fishing trip preferences. Each person was shown pairs of hypothetical trips that differed in how many cod and haddock they caught that could be harvested, how many would have to be released, and what the trip would cost. They were asked which trip they would choose, or whether they would rather not fish at all. Their answers reveal the relative value anglers place on harvestable and released cod and haddock and allow us to estimate how expected catch affects the likelihood that an angler takes a fishing trip. These preferences are the behavioral engine of the tool. You can view a sample of the survey [here](GulfofMaineCodandHaddockSurvey2025.pdf).
 
@@ -22,6 +22,8 @@ Four kinds of information feed the tool.
 
 **What trips cost.** NOAA's 2022 angler expenditure survey, an add-on to the site-intercept survey, provides information on fishing trip costs. We use these data to translate policy-induced changes in trip quality into monetary changes in angler well-being.
 
+**How anglers' choice of target species responds to open seasons.** MRIP intercept data from 2010 through 2025 is used to estimate the relationship between anglers' choice of target fishery and whether that fishery was open to harvest, as well other factors like species-specific trip costs and catch. For most fisheries including cod and haddock, anglers tend to take more trips for a species when it is open versus when it is closed. Our model integrates this empirical relationship, allowing fishing effort to shift into or out of the cod and haddock recreational fisheries when policy alternatives specify open seasons that differ from last year's open season.\
+
 ### How the DST represents uncertainty
 
 Many inputs to the DST are estimates rather than exact values. For example, MRIP catch and effort estimates are based on surveys, stock assessment projections are uncertain, and angler preferences are estimated from survey responses. The DST accounts for these sources of uncertainty by evaluating each regulatory scenario many times using different plausible values for these inputs. We call each of these evaluations a draw.
@@ -30,7 +32,7 @@ Unless otherwise noted, results shown in the DST are the median across draws. Th
 
 For recreational mortality, the DST also reports the percentage of draws at or below the sub-ACL for each species. This provides additional information about uncertainty around the median. For example, two regulatory scenarios could have similar median mortality but different percentages of draws below the sub-ACL. A higher percentage means the scenario remains below the sub-ACL across a wider range of plausible fishery conditions represented by the model.
 
-The median and the percentage of draws below the sub-ACL should be read together. The median describes the central projected outcome, while the percentage below the sub-ACL describes how consistently the scenario meets the limit across the plausible conditions represented in the DST.
+The median and the percentage of draws below the sub-ACL should be read together. The median describes the central projected outcome, while the percentage below the sub-ACL describes how consistently the scenario meets the limit across the plausible conditions represented in the DST.\
 
 ### What the simulation actually does
 
@@ -48,7 +50,7 @@ Here is a simplified version of what happens for a single opportunity - think of
 
 The tool repeats this process for fishing opportunity throughout the year and aggregates the outcomes. Because each opportunity's contribution is weighted by the probability that the trip occurs, regulations that make fishing less attractive result in fewer projected trips and, all else equal, less fishing mortality.
 
-We always provide results for what is expected to occur next year under no changes to last year's regulations, or the "status quo". While last year's regulation are held constant under this modeled scenario, the length of fish anglers catch--determined in part by projected stock abundances by length--do change. This feature alone can influence recreational fishing mortality.
+We always provide results for what is expected to occur next year under no changes to last year's regulations, or the "status quo". While last year's regulation are held constant under this modeled scenario, the length of fish anglers catch--determined in part by projected stock abundances by length--do change. This feature alone can influence recreational fishing mortality.\
 
 ### Assumptions worth knowing about
 
@@ -56,7 +58,7 @@ A few modeling choices shape how you should read the results.
 
 **Catch rates do not respond to abundance directly.** More fish in the water changes the sizes anglers are expected to encounter, and therefore what they can keep, but it does not directly change how many fish they hook on a trip.
 
-**Numbers and lengths are drawn independently.** How many fish a trip catches and how big those fish are are treated as unrelated, and cod catch and haddock catch-per-trip are computed separately.
+**Numbers and lengths are drawn independently.** How many fish a trip catches and how big those fish are are treated as unrelated, and cod catch and haddock catch-per-trip are computed separately.\
 
 ## Using the App
 
@@ -68,19 +70,13 @@ The app opens with two tabs across the top.
 
 **Cod and Haddock Model Summary** is where you view results. It shows regulatory scenarios that have finished processing so you can compare candidate regulations with one another and with the status quo.
 
-**Regulation Selection** is where you build and submit a new regulatory scenario.
-
-------------------------------------------------------------------------
-
-![Figure 1: Screenshot of the two main two main tabs at the top of the app, with the summary page open](figures/SummaryPage.png)
-
-------------------------------------------------------------------------
+**Regulation Selection** is where you build and submit a new regulatory scenario.\
 
 ### Building a Scenario: the Regulation Selection Tab
 
-This tab is laid out in two columns, cod on the left and haddock on the right. Each species has its own seasons, bag limits, and minimum sizes, and each is set separately for the two modes: For Hire and Private.
+This tab contains two columns: cod on the left and haddock on the right. You can specify seasons, bag limits, and minimum sizes for each species and fishing mode (for-hire and private) separately.
 
-Everything is pre-loaded with the status quo regulations (regulations in place in the most recent fishing year). If you only want to evaluate one change, you can change that control and leave the rest unchanged.
+Status quo regulations (regulations in place during the most recent fishing year) are preloaded. Users can manipulate all or a subset of the status quo regulations.
 
 #### Step 1: Name your scenario
 
@@ -88,7 +84,7 @@ At the top is a box asking you to name the regulatory scenario you are consideri
 
 ------------------------------------------------------------------------
 
-![Figure 2: Screenshot of scenario name box and the Run Me button at the top of the Regulation Selection tab](figures/ScenarioNameBox.png)
+![Figure 1: Screenshot of the app, with the Regulation Selection tab selected.](figures/ScenarioNameBox.png)
 
 ------------------------------------------------------------------------
 
@@ -96,7 +92,9 @@ At the top is a box asking you to name the regulatory scenario you are consideri
 
 The cod column starts with **For Hire Season 1** - a pair of date boxes for the season's opening and closing dates. Underneath are two controls that apply to that season:
 
-**Bag Limit** - the number of cod an angler may keep per day. Type a number. **Min Length** - the minimum size in inches, set with a slider in one-inch steps.
+**Bag Limit** - the number of cod an angler may keep per day. Type a number.
+
+**Min Length** - the minimum size in inches, set with a slider in one-inch steps.
 
 Below that, the same three controls appear again for **Private Season 1**.
 
@@ -104,7 +102,7 @@ Below that, the same three controls appear again for **Private Season 1**.
 
 ------------------------------------------------------------------------
 
-![Figure 3: Screenshot of cod column showing For Hire Season 1 dates, bag limit, and minimum length slider](figures/CodColumn1.png)
+![Figure 2: Screenshot of the cod regulations selector.](figures/CodColumn1.png)
 
 ------------------------------------------------------------------------
 
@@ -112,7 +110,7 @@ Below that, the same three controls appear again for **Private Season 1**.
 
 The haddock column works the same way, with one difference: two seasons are visible from the start for each mode, and clicking **Add Season** reveals a third. Haddock supports three seasons in total.
 
-![Figure 4: Screenshot of the haddock column showing both visible seasons for For Hire and Private](figures/HaddockColumn.png)
+![Figure 3: Screenshot of the haddock regulations selector.](figures/HaddockColumn.png)
 
 **How seasons and closures are handled** Two rules govern how your dates are turned into a fishing calendar:
 
@@ -130,23 +128,27 @@ When your regulations are set, click Run Me.
 
 If you want to submit another scenario, change the scenario name first, adjust the regulations, and click **Run Me** again.
 
+\
+
 ### Viewing Results: the Summary Tab
 
 Return to the **Cod and Haddock Model Summary** tab. Results do not appear automatically - click the **Update** button near the top to refresh the page and display scenarios that have finished processing since you opened the app.
 
-The page has three parts, from top to bottom: a chart comparing cod and haddock mortality across regulatory scenarios, a table with the details behind each scenario, and a set of optional figures you can turn on.
+The page has three sections: a figure comparing cod and haddock mortality across regulatory scenarios, optional figures you can turn on, and a table containing the details of each scenario.
 
 ------------------------------------------------------------------------
 
-![Figure 5: Screenshot of the Update button at the top of the summary page](figures/UpdateButton.png)
+![Figure 4: Screenshot of the app, with the summary page selected](figures/SummaryPage.png)
 
 ------------------------------------------------------------------------
 
-The **Supplemental Figures** selector: Below the main table is a row of checkboxes labeled Supplemental Figures, with three choices: **Economic impacts to anglers**, **Discards**, and **Trips**. Each box you select adds two figures to the bottom of the page - one for cod and one for haddock. Clear a box and its figures disappear. These figures are described below.
+The **Supplemental Figures** selector: Below the main table is a row of checkboxes labeled Supplemental Figures, with three choices: **Economic effects on anglers (CV)**, **Harvest-to-toal mortality ratio**, and **Trips**.
 
-![Figure 6: Screenshot of the Supplemental Figures checkbox row](figures/SupplementalFigures.png)
+![Figure 5: Screenshot of the Supplemental Figures checkboxes](figures/SupplementalFigures.png)
 
 ------------------------------------------------------------------------
+
+\
 
 ### Interpreting Your Results
 
@@ -158,44 +160,19 @@ This chart provides a quick way to compare projected recreational mortality acro
 
 Recreational mortality is the weight of fish harvested plus the weight of released fish that do not survive.
 
-Two reference lines are drawn on the chart. A dashed vertical line marks the recreational cod sub-ACL, and a horizontal line marks the recreational haddock sub-ACL. Points to the left of the cod line are below the cod sub-ACL; points below the haddock line are below the haddock sub-ACL; points in the lower-left region meet both sub-ACLs.
+Two reference lines are drawn on the chart. A dashed vertical line marks the recreational cod sub-ACL, and a dashed horizontal line marks the recreational haddock sub-ACL. Points to the left of the cod line are below the cod sub-ACL; points below the haddock line are below the haddock sub-ACL; points in the lower-left region meet both sub-ACLs.
 
-Point color provides additional information about uncertainty. It shows the percentage of draws in which cod mortality is at or below the cod sub-ACL. A higher percentage means the scenario remains below the cod limit across a wider range of plausible fishery conditions represented by the model. Two scenarios can have similar median mortality but different colors if one stays below the cod sub-ACL more consistently across draws.
+Hovering over the points provides additional information about uncertainty. It shows the percentage of draws in which cod mortality is at or below the cod sub-ACL. A higher percentage means the scenario remains below the cod limit across a wider range of plausible fishery conditions represented by the model. Two scenarios can have similar median mortality but one scenario may stay below the cod sub-ACL more consistently across draws.
 
 A note on the legend: it lists a second category for the haddock limit tied to point size, but every point is currently drawn the same size, so that part of the legend has no visual effect. Use the summary table for the percentage of draws below the haddock sub-ACL. Hover over any point to see the detailed numbers behind it.
 
 ------------------------------------------------------------------------
 
-![Figure 7: Screenshot of cod versus haddock mortality chart with reference lines and scenario labels](figures/CodVsHaddockMortality.png)
+![Figure 6: Screenshot of cod versus haddock projected mortality figure.](figures/CodVsHaddockMortality.png)
 
 ------------------------------------------------------------------------
 
-### The Summary Table
-
-Below the chart is a sortable table with one row per regulatory scenario and mode. Click any column heading to sort by it.
-
-| Column | What it shows |
-|----|----|
-| **Policy identifier** | The name you gave the regulatory scenario |
-| **Mode** | For Hire or Private |
-| **Cod season(s)** | The open dates you set, as month and day |
-| **Cod bag limit** | Fish per angler per day |
-| **Cod minimum size (in)** | Minimum length in inches |
-| **Haddock season(s)** | The open dates you set |
-| **Haddock bag limit** | Fish per angler per day |
-| **Haddock minimum size (in)** | Minimum length in inches |
-| **Cod rec. mortality** | Total recreational cod mortality, in metric tons |
-| **Haddock rec. mortality** | Total recreational haddock mortality, in metric tons |
-| **% under Cod ACL** | Percentage of draws at or below the cod sub-ACL |
-| **% under Haddock ACL** | Percentage of draws at or below the haddock sub-ACL |
-
-The mortality columns and the "% under" columns should be interpreted using the uncertainty framework described near the beginning of this guide. The mortality columns show the central projected outcomes, while the "% under" columns show how consistently each scenario remains below the applicable sub-ACL across the model's plausible draws.
-
-------------------------------------------------------------------------
-
-![Figure 8: Screenshot of the summary table showing regulation columns and mortality columns for several scenarios](figures/SummaryTable.png)
-
-------------------------------------------------------------------------
+\
 
 ### Understanding Compensating Variation
 
@@ -207,40 +184,75 @@ The DST computes compensating variation (CV) to measure how a proposed regulator
 
 CV should therefore be interpreted as the economic value of a change in expected fishing opportunities, not as money that is actually paid to or received by anglers. When comparing scenarios with similar conservation outcomes, a lower positive CV indicates a smaller cost to anglers, and a more negative CV indicates a larger improvement in angler well-being.
 
-### Compensating Variation Figures
+\
 
-Select the "Economic impacts (CV)" box to add two figures, one for cod and one for haddock. Each figure plots compensating variation on the horizontal axis, in millions of dollars, against that species' total recreational mortality on the vertical axis. A reference line marks the sub-ACL. These figures show the trade-off between conservation and economic outcomes. Two regulatory scenarios producing similar levels recreational mortality can differ more widely in their expected economic impact to anglers. Scenarios farther to the left have lower CV and therefore represent better outcomes for anglers, all else equal.
+### Compensating Variation figures
 
-------------------------------------------------------------------------
-
-![Figure 9: Screenshot of the compensating variation versus cod mortality figure](figures/codCV.png)
+Select the "Economic effects on anglers (CV)" box to add two figures, one for cod and one for haddock. Each figure plots compensating variation on the horizontal axis, in millions of dollars, against that species' total recreational mortality on the vertical axis. A reference line marks the sub-ACL. These figures show the trade-off between conservation and economic outcomes. Two regulatory scenarios producing similar levels of recreational mortality can differ in their expected economic impact to anglers. Scenarios farther to the left have lower CV and therefore represent better outcomes for anglers, all else equal.
 
 ------------------------------------------------------------------------
 
-### Discards Figures
-
-Select the **Discards** box to add two figures. Each plots dead discard mortality on the horizontal axis against that species' total recreational mortality on the vertical axis, both in metric tons, with the sub-ACL marked.
-
-**Why this matters.** Total recreational mortality is landings plus dead discards, so these figures show how much of a scenario's projected mortality comes from fish that were released and did not survive rather than from fish that were taken home. This is particularly important when evaluating high minimum size limits. Raising the minimum size can lower landings but may also increase releases, a share of which die. A scenario that shifts mortality from landings to dead discards may provide little additional conservation benefit while reducing the number of fish anglers can harvest.
+![Figure 7: Screenshot of the compensating variation versus cod mortality figure.](figures/codCV.png)
 
 ------------------------------------------------------------------------
 
-![Figure 10: Screenshot of discard mortality versus total mortality figure for cod](figures/DiscardFigures.png)
+\
+
+### Harvest-to-total mortality ratio figures
+
+Select the **Harvest-to-total mortality ratio** to view each species' harvest-to-total mortality ratio. The ratio is harvest weight divided by total mortality weight. A higher harvest-to-total mortality ratio means that more of the projected rec. removals come from harvested fish.
+
+**Why this matters.** Total recreational mortality is landings plus dead discards, so this figure shows how much of a scenario's projected total mortality comes from fish that are harvested. This is particularly important when evaluating changes in minimum size limits. Raising the minimum size can lower landings but may also increase releases, a share of which die. A scenario that shifts mortality from landings to dead discards may provide little additional conservation benefit while reducing the number of fish anglers can harvest.
 
 ------------------------------------------------------------------------
+
+![Figure 8: Screenshot of the harvest mortality ratio figure.](figures/harvest_ratios.png)
+
+------------------------------------------------------------------------
+
+\
 
 ### Trips Figures
 
-Select the **Trips** box to add two figures, plotting the predicted number of recreational trips against each species' total mortality.
+Select the **Trips** box to view the predicted number of recreational cod/haddock trips by policy alternative.
 
 **What this tells you.** The trip count is the tool's estimate of how many trips anglers are expected to take. Because the tool accounts for whether expected fishing conditions make a trip more or less attractive, more liberal regulations will increase the projected number of trips, while more restrictive regulations will reduce them. Changes in trips can also indicate economic effects beyond compensating variation (an angler-based economic metric), such as changes in spending at downstream businesses that serve recreational anglers.
 
 ------------------------------------------------------------------------
 
-![Figure 11: Screenshot of predicted trips versus mortality figure](figures/TripFigures.png)
+![Figure 9: Screenshot of predicted trips versus mortality figure](figures/TripFigures.png)
+
+------------------------------------------------------------------------
+
+\
+
+### The Summary Table
+
+Near the bottom of the page is a sortable table with one row per policy alternative and fishing mode. Policy alternatives that meet the sub-ACL for both species are shaded in green.
+
+| Column | What it shows |
+|----|----|
+| **Policy identifier** | The name of the policy alternative |
+| **Mode** | For-hire (FH) or private (PR) |
+| **Cod season(s)** | The open dates |
+| **Cod bag limit** | Fish per angler per day |
+| **Cod min. size (in)** | Minimum length in inches |
+| **Haddock season(s)** | The open dates |
+| **Haddock bag limit** | Fish per angler per day |
+| **Haddock min. size (in)** | Minimum length in inches |
+| **Cod rec. mortality** | Total recreational cod mortality, in metric tons |
+| **Hadd. rec. mortality** | Total recreational haddock mortality, in metric tons |
+| **% under cod ACL** | Percentage of draws at or below the cod sub-ACL |
+| **% under hadd. ACL** | Percentage of draws at or below the haddock sub-ACL |
+
+The mortality columns and the "% under" columns should be interpreted using the uncertainty framework described near the beginning of this guide. The mortality columns show the central projected outcomes, while the "% under" columns show how consistently each scenario remains below the applicable sub-ACL across the model's plausible draws.
+
+------------------------------------------------------------------------
+
+![Figure 10: Screenshot of the summary table showing regulation columns and mortality columns for several scenarios](figures/SummaryTable.png)
 
 ------------------------------------------------------------------------
 
 ## Questions or Feedback
 
-If you have questions about this tool, need help interpreting a regulatory scenario, or want to suggest an improvement, contact the RecDST team at [nefsc.recdst\@noaa.gov](mailto:nefsc.recdst@noaa.gov){.email}.
+If you have questions about this tool, need help interpreting a regulatory scenario, or want to suggest an improvement, contact the RecDST team at [nefsc.recdst\@noaa.gov](mailto:nefsc.recdst@noaa.gov).

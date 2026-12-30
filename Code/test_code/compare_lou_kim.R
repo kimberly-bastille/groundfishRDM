@@ -17,36 +17,51 @@ library(tidyr)
 #   dplyr::mutate(source = "Kim")
 
 
-base <- read_excel(
-  "E:/Lou_projects/groundfishRDM/2027_mgt_cycle/simulation_testing/lou_local_RPchoicemodel_test0.xlsx"
-) %>%
-  dplyr::select(month, mode, metric, value, iteration) %>%
-  dplyr::mutate(source = "close_oct_base")
-
-
-adjusted <- read_excel(
-  #"E:/Lou_projects/groundfishRDM/2027_mgt_cycle/simulation_testing/lou_local_altregs_10_27_26.xlsx"
-  "E:/Lou_projects/groundfishRDM/2027_mgt_cycle/simulation_testing/lou_local_RPchoicemodel_test.xlsx"
-
-) %>%
-  dplyr::select(month, mode, metric, value, iteration) %>%
-  dplyr::mutate(source = "close_oct_RP")
+# base <- read_excel(
+#   "E:/Lou_projects/groundfishRDM/2027_mgt_cycle/simulation_testing/lou_local_RPchoicemodel_test0.xlsx"
+# ) %>%
+#   dplyr::select(month, mode, metric, value, iteration) %>%
+#   dplyr::mutate(source = "close_oct_base")
+#
+#
+# adjusted <- read_excel(
+#   #"E:/Lou_projects/groundfishRDM/2027_mgt_cycle/simulation_testing/lou_local_altregs_10_27_26.xlsx"
+#   "E:/Lou_projects/groundfishRDM/2027_mgt_cycle/simulation_testing/lou_local_RPchoicemodel_test.xlsx"
+#
+# ) %>%
+#   dplyr::select(month, mode, metric, value, iteration) %>%
+#   dplyr::mutate(source = "close_oct_RP")
 
 sq <- read_excel(
-  "E:/Lou_projects/groundfishRDM/2027_mgt_cycle/simulation_testing/lou_local_RPchoicemodel_testSQ.xlsx"
+  "E:/Lou_projects/groundfishRDM/2027_mgt_cycle/simulation_testing/test_sim_SQ_10_15_26.xlsx"
 ) %>%
-  dplyr::select(month, mode, metric, value, iteration) %>%
+  dplyr::filter(mode=="all modes") %>%
+  dplyr::select(mode, metric, value, iteration) %>%
+  dplyr::group_by(mode, metric, iteration) |>
+  dplyr::summarise(value = sum(value), .groups = "drop") %>%
   dplyr::mutate(source = "sq")
 
-cod_open_may <- read_excel(
-  "E:/Lou_projects/groundfishRDM/2027_mgt_cycle/simulation_testing/lou_local_RPchoicemodel_codopenmay.xlsx"
+
+# cod_open_may <- read_excel(
+#   "E:/Lou_projects/groundfishRDM/2027_mgt_cycle/simulation_testing/lou_local_RPchoicemodel_codopenmay.xlsx"
+# ) %>%
+#   dplyr::select(month, mode, metric, value, iteration) %>%
+#   dplyr::mutate(source = "open_cod_may_RP")
+
+sq_updated <- read_excel(
+  "E:/Lou_projects/groundfishRDM/2027_mgt_cycle/simulation_testing/test_SQ_12_29_26.xlsx"
 ) %>%
-  dplyr::select(month, mode, metric, value, iteration) %>%
-  dplyr::mutate(source = "open_cod_may_RP")
+  dplyr::filter(mode=="all modes") %>%
+  dplyr::select(mode, metric, value, iteration) %>%
+  dplyr::group_by(mode, metric, iteration) |>
+  dplyr::summarise(value = sum(value), .groups = "drop") %>%
+  dplyr::mutate(source = "sq_updated")
 
 
-results <- dplyr::bind_rows(sq, base, adjusted, cod_open_may ) %>%
-  dplyr::mutate(source = factor(source, levels = c("sq", "close_oct_base",  "close_oct_RP", "open_cod_may_RP" ))) #%>%
+
+
+results <- dplyr::bind_rows(sq, sq_updated ) %>%
+  dplyr::mutate(source = factor(source, levels = c("sq", "sq_updated"))) #%>%
   #dplyr::filter(month==5)
 
 # Sum harvest and dead-discard weight within each draw.
@@ -60,11 +75,12 @@ mortality_draws <- results |>
     "tot_mortality_cod_weight_lb_new",
     "tot_mortality_hadd_weight_lb_new"
   )) |>
-  dplyr::group_by(month, mode, source, iteration, metric) |>
-  dplyr::summarise(value = sum(value), .groups = "drop")
+  dplyr::group_by(mode, source, iteration, metric) |>
+  dplyr::summarise(value = sum(value), .groups = "drop") %>%
+  dplyr::mutate(value=value/2204.62)
 
 results <- dplyr::bind_rows(results, mortality_draws ) %>%
-  dplyr::group_by(month, mode, source, iteration, metric) |>
+  dplyr::group_by(mode, source, iteration, metric) |>
   dplyr::summarise(value = sum(value), .groups = "drop")
 
 
@@ -125,9 +141,7 @@ catch_metrics <- c(
   "tot_mortality_hadd_weight_lb_new",
   "tot_mortality_cod_weight_lb_new"
 )
-catch_metrics <- c(
-  "tot_mortality_hadd_weight_lb_new"
-)
+
 
 all_metrics <- c(
   "tot_cat_cod_new",
@@ -147,8 +161,7 @@ results %>%
     metric %in% catch_metrics
   ) %>%
   dplyr::mutate(
-    metric = factor(metric, levels = catch_metrics)#,
-    #value=value/2204.62
+    metric = factor(metric, levels = catch_metrics)
   ) %>%
   ggplot2::ggplot(
     ggplot2::aes(x = source, y = value, fill = source)
